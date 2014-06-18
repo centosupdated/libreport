@@ -51,6 +51,8 @@ Patch35: 0035-config-do-not-export-empty-environment-variables.patch
 Patch36: 0036-Translation-updates.patch
 Patch37: 0037-Bugzilla-pass-Bugzilla_token-in-all-XML-RPC-calls.patch
 
+Patch1000: 1000-centos-branding-changes.patch
+
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
 # by 'git format-patch'
