@@ -669,6 +669,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Wed Jun 18 2014 Johnny Hughes <johnny@centos.org> - 2.1.11-10.el7.centos
+- Roll in patch to remove RH support for libreport
+
 * Wed Apr 30 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-10
 - update due to Bugzilla RPC changes
 - Resolves: #1090465
