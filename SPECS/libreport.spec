@@ -7,7 +7,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 10%{?dist}
+Release: 10%{?dist}.0.1
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -52,6 +52,9 @@ Patch36: 0036-Translation-updates.patch
 Patch37: 0037-Bugzilla-pass-Bugzilla_token-in-all-XML-RPC-calls.patch
 
 Patch1000: 1000-centos-branding-changes.patch
+Patch1001: 1001-Provide-generic-workflows.patch
+Patch1003: 1003-Add-uReport-workflow.patch
+Patch1005: 1005-use-public-ABRT-server.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -286,6 +289,7 @@ package and you're done.
 Summary: Default configuration for reporting bugs via Red Hat infrastructure
 Group: Applications/File
 Requires: %{name} = %{version}-%{release}
+Requires: libreport-plugin-logger = %{version}-%{release}
 
 %description rhel
 Default configuration for reporting bugs via Red Hat infrastructure used to
@@ -529,7 +533,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %config(noreplace) %{_sysconfdir}/libreport/events/report_Logger.conf
 %{_mandir}/man5/report_Logger.conf.5.*
 %{_datadir}/%{name}/events/report_Logger.xml
+%{_datadir}/%{name}/workflows/workflow_Logger.xml
+%{_datadir}/%{name}/workflows/workflow_LoggerCCpp.xml
 %config(noreplace) %{_sysconfdir}/libreport/events.d/print_event.conf
+%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_logger.conf
 %{_mandir}/man5/print_event.conf.5.*
 %{_bindir}/reporter-print
 %{_mandir}/man*/reporter-print.*
@@ -540,7 +547,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/%{name}/conf.d/plugins/mailx.conf
 %{_datadir}/%{name}/events/report_Mailx.xml
 %{_datadir}/dbus-1/interfaces/com.redhat.problems.configuration.mailx.xml
+%{_datadir}/%{name}/workflows/workflow_Mailx.xml
+%{_datadir}/%{name}/workflows/workflow_MailxCCpp.xml
 %config(noreplace) %{_sysconfdir}/libreport/events.d/mailx_event.conf
+%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_mailx.conf
 %{_mandir}/man5/mailx.conf.5.*
 %{_mandir}/man5/mailx_event.conf.5.*
 %{_mandir}/man*/reporter-mailx.*
@@ -549,12 +559,14 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %files plugin-ureport
 %defattr(-,root,root,-)
 %config(noreplace) %{_sysconfdir}/libreport/plugins/ureport.conf
+%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_ureport.conf
 %{_datadir}/%{name}/conf.d/plugins/ureport.conf
 %{_bindir}/reporter-ureport
 %{_mandir}/man1/reporter-ureport.1.gz
 %{_mandir}/man5/ureport.conf.5.gz
 %{_datadir}/%{name}/events/report_uReport.xml
 %{_datadir}/dbus-1/interfaces/com.redhat.problems.configuration.ureport.xml
+%{_datadir}/%{name}/workflows/workflow_uReport.xml
 
 %files plugin-bugzilla
 %defattr(-,root,root,-)
@@ -601,9 +613,11 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man*/reporter-upload.*
 %{_mandir}/man5/uploader_event.conf.5.*
 %{_bindir}/reporter-upload
-%{_datadir}/%{name}/events/report_Uploader.xml
+%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_uploader.conf
 %config(noreplace) %{_sysconfdir}/libreport/events.d/uploader_event.conf
+%{_datadir}/%{name}/events/report_Uploader.xml
 %{_datadir}/%{name}/workflows/workflow_Upload.xml
+%{_datadir}/%{name}/workflows/workflow_UploadCCpp.xml
 
 %if 0%{?fedora}
 %files fedora
@@ -669,6 +683,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Fri Nov 21 2014 Jim Perrin <jperrin@centos.org> - 2.1.11-10.el7.centos.0.1
+- update to include patches for useful default configuration
+
 * Wed Jun 18 2014 Johnny Hughes <johnny@centos.org> - 2.1.11-10.el7.centos
 - Roll in patch to remove RH support for libreport
 
