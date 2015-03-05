@@ -138,6 +138,7 @@ Patch122: 0122-lib-add-functions-to-load-save-plugin-conf-files.patch
 Patch123: 0123-lib-add-a-clone-function-for-map_string_t.patch
 Patch124: 0124-ureport-introduce-HTTPAuth.patch
 Patch125: 0125-Do-not-use-bool-in-OPT_BOOL-macro-it-expects-int.patch
+Patch126: libreport-centos-branding-changes.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -779,6 +780,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Thu Mar 05 2015 CentOS Sources <bugs@centos.org> - 2.1.11-21.el7.centos
+- Roll in patch to remove RH support for libreport
+
 * Wed Jan 14 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-21
 - ureport: fix command line arguments parsing
 - Resolves: #1182091
