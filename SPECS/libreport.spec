@@ -2,12 +2,12 @@
 # platform-dependent
 %{!?python_sitearch: %define python_sitearch %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib(1)")}
 
-%define satyr_ver 0.13
+%define satyr_ver 0.13-7
 
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 10%{?dist}.0.1
+Release: 21%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -50,11 +50,94 @@ Patch34: 0034-remove-invalid-bytes-from-sv-strings.patch
 Patch35: 0035-config-do-not-export-empty-environment-variables.patch
 Patch36: 0036-Translation-updates.patch
 Patch37: 0037-Bugzilla-pass-Bugzilla_token-in-all-XML-RPC-calls.patch
-
-Patch1000: 1000-centos-branding-changes.patch
-Patch1001: 1001-Provide-generic-workflows.patch
-Patch1003: 1003-Add-uReport-workflow.patch
-Patch1005: 1005-use-public-ABRT-server.patch
+Patch38: 0038-stop-using-deprecated-json-c-functions.patch
+#Patch39: 0039-spec-byte-compile-py-files-with-rpm-scripts.patch
+Patch40: 0040-report-gtk-confirm-the-ask-dialogs-on-Enter.patch
+Patch41: 0041-testsuite-check-return-value-of-setlocale.patch
+Patch42: 0042-include-package-in-AVC-bugzilla-bug-reports.patch
+Patch43: 0043-localization-fix-gettext.patch
+Patch44: 0044-wizard-introduce-the-searched-words-list.patch
+Patch45: 0045-wizard-use-a-tab-for-Advanced-opts-instead-of-an-exp.patch
+Patch46: 0046-gui-apply-configuration-dialogues-changes-on-Enter-k.patch
+Patch47: 0047-gui-close-ask-dialogues-on-Enter-key.patch
+Patch48: 0048-gui-conver-report-gtk-to-GtkApplication.patch
+Patch49: 0049-gui-clear-the-sensitive-cache-between-two-event-runs.patch
+Patch50: 0050-gui-don-t-remove-already-removed-GTimeoutSource.patch
+Patch51: 0051-gui-reload-destroyed-sensitive-data-warn-widgets-fro.patch
+Patch52: 0052-gui-add-Repeat-button.patch
+Patch53: 0053-wizard-terminate-event-chain-after-the-emergency-ana.patch
+Patch54: 0054-wizard-don-t-work-with-destroyed-widgets.patch
+Patch55: 0055-report-parse-release-version-from-os-release.patch
+Patch56: 0056-testsuite-report-python-sanity-tests.patch
+Patch57: 0057-testsuite-work-around-the-issue-with-report-python.patch
+Patch58: 0058-testsuite-add-test-not-reportable.patch
+Patch59: 0059-lib-make_description-show-not-reportable.patch
+Patch60: 0060-wizard-make-report-gtk-s-application-nonunique.patch
+Patch61: 0061-ureport-enabled-inclusion-of-Authentication-data.patch
+Patch62: 0062-lib-add-xstrdup_between-str-open-close.patch
+Patch63: 0063-testsuite-add-test-for-xstrdup_between-src-open-clos.patch
+Patch64: 0064-lib-add-wrapper-for-g_hash_table_size.patch
+Patch65: 0065-lib-add-strremovech-str-ch.patch
+Patch66: 0066-testsuite-add-test-for-strremovech-str-ch.patch
+Patch67: 0067-ureport-use-additional-HTTP-headers-with-rhsm-entitl.patch
+Patch68: 0068-lib-add-function-index_of_string_in_list.patch
+Patch69: 0069-testsuite-add-a-test-for-index_of_string_in_list.patch
+Patch70: 0070-testsuite-change-test-for-make_description.patch
+Patch71: 0071-lib-use-user-friendly-order-in-make_description.patch
+Patch72: 0072-make_desc-add-reason-to-the-list.patch
+Patch73: 0073-logging-test-log-level-at-first-step.patch
+Patch74: 0074-augeas-exclude-bugzilla-format-configurations.patch
+Patch75: 0075-make-dist-use-tar-ustar-due-to-long-filenames.patch
+Patch76: 0076-workflow-add-new-workflows.patch
+#Patch77: 0077-spec-update-the-spec-file-to-work-with-the-last-comm.patch
+Patch78: 0078-doc-updated-manpages-reporter.patch
+Patch79: 0079-ureport-publish-ureport.h-and-refactore-uReport-sour.patch
+Patch80: 0080-ureport-aggressive-refactorization-of-uReport-source.patch
+#Patch81: 0081-spec-install-ureport.h.patch
+Patch82: 0082-ureport-support-HTTP-Basic-authentication.patch
+Patch83: 0083-rhtsupport-submit-ureport-and-attach-case-ID-to-urep.patch
+Patch84: 0084-rhtsupport-check-for-hints-only-when-creating-a-new-.patch
+Patch85: 0085-ureport-provide-default-URLs.patch
+Patch86: 0086-ureport-include-AuthDataItems-if-SSLClientAuth-is-co.patch
+Patch87: 0087-report_RHTSupport-adapt-event-to-the-recent-changes.patch
+Patch88: 0088-bugzilla-add-comment-to-closed-bugs-too.patch
+Patch89: 0089-lib-handle-access-denials-in-upload_file.patch
+Patch90: 0090-upload-read-credentials-from-environment-variables.patch
+Patch91: 0091-rhtsupport-re-prompt-for-credentials.patch
+Patch92: 0092-uploader-correct-capitalization-of-the-event-name.patch
+Patch93: 0093-lib-process-NULL-arg-as-an-empty-list-in-parse_list.patch
+Patch94: 0094-Translation-updates.patch
+Patch95: 0095-upload-don-t-ask-for-password-if-the-env-var-is-empt.patch
+Patch96: 0096-lib-fix-a-bug-in-ureport-response-parser.patch
+Patch97: 0097-rhtsupport-attach-the-contact-email-to-bthash.patch
+Patch98: 0098-ureport-document-rhsm-entitlement-in-the-man-page.patch
+Patch99: 0099-rhtsupport-send-ureport-before-creating-description.patch
+Patch100: 0100-ureport-allow-multiple-cert-file-in-rhsm-entitlement.patch
+Patch101: 0101-ureport-use-entit-certs-with-rhsm-and-drop-rhsm-enti.patch
+Patch102: 0102-ureport-get-rhsm-entitlement-cert-dir-from-rhsm-conf.patch
+Patch103: 0103-ureport-consistently-die-on-all-client-auth-errors.patch
+Patch104: 0104-rhtsupport-never-use-uReport-URL-from-ureport.config.patch
+Patch105: 0105-rhtsupport-do-not-leak-the-hints-results.patch
+Patch106: 0106-ureport-fall-back-to-the-hardcoded-rhsm-cert-dir.patch
+Patch107: 0107-workflows-do-not-use-the-Retrace-server-for-generati.patch
+Patch108: 0108-Translation-updates.patch
+Patch109: 0109-ureport-fix-a-memory-leak-related-to-AuthDataItems.patch
+Patch110: 0110-ureport-use-rhsm-ssl-client-auth-by-default.patch
+Patch111: 0111-ureport-be-able-to-configure-ContactEmail-from-GUI.patch
+Patch112: 0112-rhtsupport-be-able-to-turn-uReport-off-from-GUI.patch
+patch113: 0113-rhtsupport-move-RH-Portal-URL-c.-o.-to-Advanced-sect.patch
+Patch114: 0114-Revert-ureport-consistently-die-on-all-client-auth-e.patch
+Patch115: 0115-testsuite-add-unittests-for-uReport-API.patch
+Patch116: 0116-testsuite-changed-atlocal.in-to-work-with-last-commi.patch
+Patch117: 0117-testsuite-do-not-expected-ureport-exiting-on-rhsm-ce.patch
+#Patch118: 0118-spec-dump-the-log-files-of-failed-unit-tests.patch
+Patch119: 0119-ureport-uReport_ContactEmail-setting-can-be-left-emp.patch
+Patch120: 0120-gui-support-Enter-2Click-in-Preferences-list.patch
+Patch121: 0121-lib-make-config-files-loading-quiter.patch
+Patch122: 0122-lib-add-functions-to-load-save-plugin-conf-files.patch
+Patch123: 0123-lib-add-a-clone-function-for-map_string_t.patch
+Patch124: 0124-ureport-introduce-HTTPAuth.patch
+Patch125: 0125-Do-not-use-bool-in-OPT_BOOL-macro-it-expects-int.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -289,7 +372,6 @@ package and you're done.
 Summary: Default configuration for reporting bugs via Red Hat infrastructure
 Group: Applications/File
 Requires: %{name} = %{version}-%{release}
-Requires: libreport-plugin-logger = %{version}-%{release}
 
 %description rhel
 Default configuration for reporting bugs via Red Hat infrastructure used to
@@ -355,6 +437,13 @@ rm -rf $RPM_BUILD_ROOT
 make install DESTDIR=$RPM_BUILD_ROOT mandir=%{_mandir}
 %find_lang %{name}
 
+# Remove byte-compiled python files generated by automake.
+# automake uses system's python for all *.py files, even
+# for those which needs to be byte-compiled with different
+# version (python2/python3).
+# rpm can do this work and use the appropriate python version.
+find $RPM_BUILD_ROOT -name "*.py[co]" -delete
+
 # remove all .la and .a files
 find $RPM_BUILD_ROOT -name '*.la' -or -name '*.a' | xargs rm -f
 mkdir -p $RPM_BUILD_ROOT/%{_initrddir}
@@ -408,7 +497,12 @@ rm -f $RPM_BUILD_ROOT%{_mandir}/man5/report_rhel_bugzilla.conf.5
 rm -rf $RPM_BUILD_ROOT
 
 %check
-make check
+make check|| {
+    # find and print the logs of failed test
+    # do not cat tests/testsuite.log because it contains a lot of bloat
+    find tests/testsuite.dir -name "testsuite.log" -print -exec cat '{}' \;
+    exit 1
+}
 
 %post gtk
 /sbin/ldconfig
@@ -472,6 +566,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/libreport/file_obj.h
 %{_includedir}/libreport/config_item_info.h
 %{_includedir}/libreport/workflow.h
+%{_includedir}/libreport/ureport.h
 # Private api headers:
 %{_includedir}/libreport/internal_abrt_dbus.h
 %{_includedir}/libreport/internal_libreport.h
@@ -538,6 +633,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %config(noreplace) %{_sysconfdir}/libreport/events.d/print_event.conf
 %config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_logger.conf
 %{_mandir}/man5/print_event.conf.5.*
+%{_mandir}/man5/report_logger.conf.5.*
 %{_bindir}/reporter-print
 %{_mandir}/man*/reporter-print.*
 
@@ -546,27 +642,26 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %config(noreplace) %{_sysconfdir}/libreport/plugins/mailx.conf
 %{_datadir}/%{name}/conf.d/plugins/mailx.conf
 %{_datadir}/%{name}/events/report_Mailx.xml
-%{_datadir}/dbus-1/interfaces/com.redhat.problems.configuration.mailx.xml
 %{_datadir}/%{name}/workflows/workflow_Mailx.xml
 %{_datadir}/%{name}/workflows/workflow_MailxCCpp.xml
+%{_datadir}/dbus-1/interfaces/com.redhat.problems.configuration.mailx.xml
 %config(noreplace) %{_sysconfdir}/libreport/events.d/mailx_event.conf
 %config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_mailx.conf
 %{_mandir}/man5/mailx.conf.5.*
 %{_mandir}/man5/mailx_event.conf.5.*
+%{_mandir}/man5/report_mailx.conf.5.*
 %{_mandir}/man*/reporter-mailx.*
 %{_bindir}/reporter-mailx
 
 %files plugin-ureport
 %defattr(-,root,root,-)
 %config(noreplace) %{_sysconfdir}/libreport/plugins/ureport.conf
-%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_ureport.conf
 %{_datadir}/%{name}/conf.d/plugins/ureport.conf
 %{_bindir}/reporter-ureport
 %{_mandir}/man1/reporter-ureport.1.gz
 %{_mandir}/man5/ureport.conf.5.gz
 %{_datadir}/%{name}/events/report_uReport.xml
 %{_datadir}/dbus-1/interfaces/com.redhat.problems.configuration.ureport.xml
-%{_datadir}/%{name}/workflows/workflow_uReport.xml
 
 %files plugin-bugzilla
 %defattr(-,root,root,-)
@@ -612,6 +707,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %defattr(-,root,root,-)
 %{_mandir}/man*/reporter-upload.*
 %{_mandir}/man5/uploader_event.conf.5.*
+%{_mandir}/man5/report_uploader.conf.5.*
 %{_bindir}/reporter-upload
 %config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_uploader.conf
 %config(noreplace) %{_sysconfdir}/libreport/events.d/uploader_event.conf
@@ -683,11 +779,76 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
-* Fri Nov 21 2014 Jim Perrin <jperrin@centos.org> - 2.1.11-10.el7.centos.0.1
-- update to include patches for useful default configuration
+* Wed Jan 14 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-21
+- ureport: fix command line arguments parsing
+- Resolves: #1182091
 
-* Wed Jun 18 2014 Johnny Hughes <johnny@centos.org> - 2.1.11-10.el7.centos
-- Roll in patch to remove RH support for libreport
+* Thu Jan 08 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-20
+- ureport: use HTTP Basic access auth instead of SSL mutual auth
+- Related: #1140224
+
+* Wed Dec 10 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-19
+- configuration: open the event config dialog on enter key and double-click
+- Related: #1067123
+
+* Mon Dec 08 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-18
+- ureport: uReport_ContactEmail setting can be left empty
+- Related: #1150388
+
+* Wed Nov 05 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-17
+- ureport: disable uReport authentication if 'rhsm' certificates are missing
+- Related: #1140224
+
+* Mon Nov 03 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-16
+- ureport: SSLClientAuth setting is set to 'rhsm' by default
+- Related: #1140224
+
+* Fri Oct 24 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-15
+- Translation updates
+- workflows: do not use the Retrace server
+- Related: #1094203
+
+* Thu Oct 23 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-14
+- ureport: don not fail with multiple entitlement certs
+- ureport: don not use uReport_URL in reporter-rhtsupport
+- Related: #1139987, #1140224
+
+* Thu Oct 09 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-13
+- rhtsupport: attach contact email to uReport
+- rhtsupport: send ureport before creating description
+- ureport: fix a bug in the response parser
+- ureport: update the man page
+- uploader: accept empty string as password
+- Resolves: #1150388
+- Related: #1139987, #1066486
+
+* Thu Oct 02 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-12
+- localization fixes
+- update man pages
+- provide workflows for logger, mailx, reportuploader
+- uploader: correct capitalization of the event name
+- rhtsupport: re-prompt for credentials
+- rhtsupport: submit ureport
+- uploader: allow secure password/credentials input for crash upload
+- make_description: user-friendly order and add reason to the list
+- make_description: add not_reportable to the list
+- python-report: parse release/version from os-release
+- ureport: Attach portal cases
+- ureport: Add authentication support when sending attachments
+- ureport: Add option to include hostname and machine id in uReport    2014-09-19
+- ureport: Add entitlement HTTP headers when using RHSM certificate authorization  2014-09-19
+- fix: huge debug log messages causing libreport to SEGV   2014-09-22
+- augeas: exclude bugzilla format configurations
+- bugzilla: add comment to closed bugs too
+- SELinux AVC: include 'package' in bugzilla bug reports
+- gui: close dialogues on Enter key
+- gui: fix: collapsing Advanced section in configuration doesn't change size of window
+- gui: allow users to reconfigure libreport and retry reporting
+- Resolves: #965963, #1087866, #1014788, #1104313, #1066486, #1067440, #1101240, #1139987, #1140044, #1067143, #1094203, #1142380, #1139922, #1139557, #1140224, #1087861, #1069917, #1066520, #1075452, #1067123, #1056101, #1084028, #1087866
+
+* Mon Aug 4 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-11
+- stop using deprecated json-c API
+- Resolves: #1125743
 
 * Wed Apr 30 2014 Jakub Filak <jfilak@redhat.com> - 2.1.11-10
 - update due to Bugzilla RPC changes
