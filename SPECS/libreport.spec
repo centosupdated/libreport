@@ -6,7 +6,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 21%{?dist}.0.3
+Release: 21%{?dist}.0.4
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -841,6 +841,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Wed Mar 25 2015 Johnny Hughes <johnny@centos.org> = 2.1.11-21.el7.centos.0.4
+- roll in Patch1005
+
 * Mon Mar 23 2015 Johnny Hughes <johnny@centos.org> = 2.1.11-21.el7.centos.0.3
 - increment version to rebuild
 
