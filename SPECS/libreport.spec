@@ -3,7 +3,6 @@
 %{!?python_sitearch: %define python_sitearch %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib(1)")}
 
 %define satyr_ver 0.13-7
-
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
@@ -150,6 +149,7 @@ Patch134: 0134-conf-changed-URL-for-sending-uReport.patch
 Patch1000: 1000-reporter-mantisbt-first-version-of-the-reporter-mant.patch
 Patch1001: 1001-reporter-mantisbt-change-default-formating-file-for-.patch
 Patch1003: 1003-reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
+Patch1005: 1005-move-problem_report-to-plugins.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -592,7 +592,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/libreport/dump_dir.h
 %{_includedir}/libreport/event_config.h
 %{_includedir}/libreport/problem_data.h
-%{_includedir}/libreport/problem_report.h
 %{_includedir}/libreport/report.h
 %{_includedir}/libreport/run_event.h
 %{_includedir}/libreport/file_obj.h
