@@ -6,7 +6,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 21%{?dist}.0.4
+Release: 21%{?dist}.0.5
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -150,6 +150,8 @@ Patch1000: 1000-reporter-mantisbt-first-version-of-the-reporter-mant.patch
 Patch1001: 1001-reporter-mantisbt-change-default-formating-file-for-.patch
 Patch1003: 1003-reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
 Patch1005: 1005-move-problem_report-to-plugins.patch
+Patch1006: 1006-reporter-mantisbt-add-event-for-reporting-AVCs.patch
+#Patch1007: 1007-spec-add-files-related-to-reporting-AVCs-by-reporter.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -724,11 +726,15 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/%{name}/conf.d/plugins/mantisbt.conf
 %config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format.conf
 %config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format_analyzer_libreport.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup_analyzer_libreport.conf
 %{_bindir}/reporter-mantisbt
 %{_mandir}/man1/reporter-mantisbt.1.gz
 %{_mandir}/man5/mantisbt.conf.5.*
 %{_mandir}/man5/mantisbt_format.conf.5.*
 %{_mandir}/man5/mantisbt_formatdup.conf.5.*
+%{_mandir}/man5/mantisbt_format_analyzer_libreport.conf.5.*
+%{_mandir}/man5/mantisbt_formatdup_analyzer_libreport.conf.5.*
 
 %files centos
 %{_datadir}/%{name}/workflows/workflow_CentOSCCpp.xml
@@ -841,6 +847,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Tue May 19 2015 Matej Habrnal <mhabrnal@redhat.com> = 2.1.11-21.el7.centos.0.5
+- add event for reporting AVCs
+- Resolves bugs.centos#8422
+
 * Wed Mar 25 2015 Johnny Hughes <johnny@centos.org> = 2.1.11-21.el7.centos.0.4
 - roll in Patch1005
 
