@@ -153,6 +153,7 @@ Patch136: 0136-dd-don-t-try-to-close-not-opened-dir-fd.patch
 Patch137: 0137-dd-close-deleted-directories-release-resources.patch
 # git format-patch 2.1.11-22.el7 -N --start-number 138 --topo-order
 Patch138: 0138-dd-add-missing-return-statement.patch
+Patch139: libreport-centos-branding-changes.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -794,6 +795,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Tue Jun 09 2015 CentOS Sources <bugs@centos.org> - 2.1.11-23.el7.centos
+- Roll in patch to remove RH support for libreport
+
 * Sat May 23 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-23
 - do not open files outside a dump directory
 - Related: #1217484
