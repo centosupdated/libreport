@@ -3,10 +3,11 @@
 %{!?python_sitearch: %define python_sitearch %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib(1)")}
 
 %define satyr_ver 0.13-7
+
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 21%{?dist}.0.5
+Release: 23%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -137,21 +138,21 @@ Patch122: 0122-lib-add-functions-to-load-save-plugin-conf-files.patch
 Patch123: 0123-lib-add-a-clone-function-for-map_string_t.patch
 Patch124: 0124-ureport-introduce-HTTPAuth.patch
 Patch125: 0125-Do-not-use-bool-in-OPT_BOOL-macro-it-expects-int.patch
-Patch126: libreport-centos-branding-changes.patch
-Patch127: 0127-lib-add-Problem-Format-API.patch
-#Patch128: 0128-bugzilla-port-to-Problem-Format-API.patch
-#Patch129: 0129-spec-reflect-changes-due-to-Problem-Report-API.patch
-Patch130: 0130-lib-created-a-new-lib-file-for-reporters.patch
-#Patch131: 0131-spec-changed-spec-file-to-work-with-last-commit.patch
-#Patch132: 0132-testsuite-disabled-a-test-testsuite.at-because-of-co.patch
-Patch133: 0133-ureport-set-url-to-public-faf-server.patch
-Patch134: 0134-conf-changed-URL-for-sending-uReport.patch
-Patch1000: 1000-reporter-mantisbt-first-version-of-the-reporter-mant.patch
-Patch1001: 1001-reporter-mantisbt-change-default-formating-file-for-.patch
-Patch1003: 1003-reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
-Patch1005: 1005-move-problem_report-to-plugins.patch
-Patch1006: 1006-reporter-mantisbt-add-event-for-reporting-AVCs.patch
-#Patch1007: 1007-spec-add-files-related-to-reporting-AVCs-by-reporter.patch
+# git format-patch 2.1.11-21.el7 -N --start-number 126 --topo-order
+Patch126: 0126-lib-introduce-a-new-function-copy_file_ext.patch
+Patch127: 0127-dump_dir-allow-creating-of-a-new-dir-w-o-chowning-it.patch
+Patch128: 0128-dump_dir-allow-hooks-to-create-dump-directory-withou.patch
+Patch129: 0129-lib-add-a-function-checking-file-names.patch
+Patch130: 0130-dd-harden-functions-against-directory-traversal-issu.patch
+Patch131: 0131-lib-allow-creating-root-owned-problem-directories-fr.patch
+Patch132: 0132-lib-fix-races-in-dump-directory-handling-code.patch
+Patch133: 0133-lib-add-alternative-dd-functions-accepting-fds.patch
+Patch134: 0134-build-switch-the-default-dump-dir-mode-to-0640.patch
+Patch135: 0135-dd-fix-a-warning-in-printf-for-st_nlink.patch
+Patch136: 0136-dd-don-t-try-to-close-not-opened-dir-fd.patch
+Patch137: 0137-dd-close-deleted-directories-release-resources.patch
+# git format-patch 2.1.11-22.el7 -N --start-number 138 --topo-order
+Patch138: 0138-dd-add-missing-return-statement.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -327,25 +328,6 @@ Summary: %{name}'s bugzilla plugin
 Group: System Environment/Libraries
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-web = %{version}-%{release}
-
-%package plugin-mantisbt
-Summary: %{name}'s mantisbt plugin
-Group: System Environment/Libraries
-Requires: %{name} = %{version}-%{release}
-Requires: libreport-web = %{version}-%{release}
-
-%description plugin-mantisbt
-Plugin to report bugs into the mantisbt.
-
-%package centos
-Summary: %{name}'s CentOS Bug Tracker workflow
-Group: System Environment/Libraries
-Requires: %{name} = %{version}-%{release}
-Requires: libreport-web = %{version}-%{release}
-Requires: libreport-plugin-mantisbt = %{version}-%{release}
-
-%description centos
-Workflows to report issues into the CentOS Bug Tracker.
 
 %package plugin-ureport
 Summary: %{name}'s micro report plugin
@@ -600,7 +582,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/libreport/config_item_info.h
 %{_includedir}/libreport/workflow.h
 %{_includedir}/libreport/ureport.h
-%{_includedir}/libreport/reporters.h
 # Private api headers:
 %{_includedir}/libreport/internal_abrt_dbus.h
 %{_includedir}/libreport/internal_libreport.h
@@ -720,40 +701,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man5/bugzilla_format_kernel.conf.5.*
 %{_bindir}/reporter-bugzilla
 
-%files plugin-mantisbt
-%defattr(-,root,root,-)
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt.conf
-%{_datadir}/%{name}/conf.d/plugins/mantisbt.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format_analyzer_libreport.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup_analyzer_libreport.conf
-%{_bindir}/reporter-mantisbt
-%{_mandir}/man1/reporter-mantisbt.1.gz
-%{_mandir}/man5/mantisbt.conf.5.*
-%{_mandir}/man5/mantisbt_format.conf.5.*
-%{_mandir}/man5/mantisbt_formatdup.conf.5.*
-%{_mandir}/man5/mantisbt_format_analyzer_libreport.conf.5.*
-%{_mandir}/man5/mantisbt_formatdup_analyzer_libreport.conf.5.*
-
-%files centos
-%{_datadir}/%{name}/workflows/workflow_CentOSCCpp.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSKerneloops.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSPython.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSPython3.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSVmcore.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSXorg.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSLibreport.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSJava.xml
-%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_centos.conf
-%{_mandir}/man5/report_centos.conf.5.*
-%{_datadir}/%{name}/events/report_CentOSBugTracker.xml
-%config(noreplace) %{_sysconfdir}/libreport/events/report_CentOSBugTracker.conf
-%{_mandir}/man5/report_CentOSBugTracker.conf.5.*
-# report_CentOSBugTracker events are shipped by libreport package
-%config(noreplace) %{_sysconfdir}/libreport/events.d/centos_report_event.conf
-%{_mandir}/man5/centos_report_event.conf.5.gz
-
 %files plugin-rhtsupport
 %defattr(-,root,root,-)
 %config(noreplace) %{_sysconfdir}/libreport/plugins/rhtsupport.conf
@@ -847,23 +794,15 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
-* Tue May 19 2015 Matej Habrnal <mhabrnal@redhat.com> = 2.1.11-21.el7.centos.0.5
-- add event for reporting AVCs
-- Resolves bugs.centos#8422
+* Sat May 23 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-23
+- do not open files outside a dump directory
+- Related: #1217484
 
-* Wed Mar 25 2015 Johnny Hughes <johnny@centos.org> = 2.1.11-21.el7.centos.0.4
-- roll in Patch1005
-
-* Mon Mar 23 2015 Johnny Hughes <johnny@centos.org> = 2.1.11-21.el7.centos.0.3
-- increment version to rebuild
-
-* Mon Mar 09 2015 Matej Habrnal <mhabrnal@redhat.com> = 2.1.11-22
-- introduce reporter mantisbt
-- add problem format api
-- set url to public faf server
-
-* Thu Mar 05 2015 CentOS Sources <bugs@centos.org> - 2.1.11-21.el7.centos
-- Roll in patch to remove RH support for libreport
+* Tue May 05 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-22
+- switch the default dump dir mode to 0750
+- harden against directory traversal, crafted symbolic links
+- avoid race-conditions in dump dir opening
+- Resolves: #1212096, #1217499, #1218610, #1217484
 
 * Wed Jan 14 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-21
 - ureport: fix command line arguments parsing
