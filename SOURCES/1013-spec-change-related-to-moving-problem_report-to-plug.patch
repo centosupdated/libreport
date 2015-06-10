@@ -1,0 +1,25 @@
+From ee5f04cdcee7c3100fbea82fadedc55b8ba18543 Mon Sep 17 00:00:00 2001
+From: Matej Habrnal <mhabrnal@redhat.com>
+Date: Tue, 19 May 2015 12:54:01 +0200
+Subject: [PATCH] spec: change related to moving problem_report to plugins
+
+Signed-off-by: Matej Habrnal <mhabrnal@redhat.com>
+---
+ libreport.spec.in | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/libreport.spec.in b/libreport.spec.in
+index 44d2eda..ca49d2c 100644
+--- a/libreport.spec.in
++++ b/libreport.spec.in
+@@ -465,7 +465,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
+ %{_includedir}/libreport/dump_dir.h
+ %{_includedir}/libreport/event_config.h
+ %{_includedir}/libreport/problem_data.h
+-%{_includedir}/libreport/problem_report.h
+ %{_includedir}/libreport/report.h
+ %{_includedir}/libreport/run_event.h
+ %{_includedir}/libreport/file_obj.h
+-- 
+1.8.3.1
+

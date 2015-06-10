@@ -7,7 +7,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 23%{?dist}
+Release: 23%{?dist}.0.1
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -154,6 +154,23 @@ Patch137: 0137-dd-close-deleted-directories-release-resources.patch
 # git format-patch 2.1.11-22.el7 -N --start-number 138 --topo-order
 Patch138: 0138-dd-add-missing-return-statement.patch
 Patch139: libreport-centos-branding-changes.patch
+
+Patch1000: 1000-lib-add-Problem-Format-API.patch
+Patch1001: 1001-bugzilla-port-to-Problem-Format-API.patch
+#Patch1002: 1002-spec-reflect-changes-due-to-Problem-Report-API.patch
+Patch1003: 1003-lib-created-a-new-lib-file-for-reporters.patch
+#Patch1004: 1004-spec-changed-spec-file-to-work-with-last-commit.patch
+Patch1005: 1005-ureport-set-url-to-public-faf-server.patch
+Patch1006: 1006-conf-changed-URL-for-sending-uReport.patch
+Patch1007: 1007-reporter-mantisbt-first-version-of-the-reporter-mant.patch
+#Patch1008: 1008-spec-changed-spec-file-to-work-with-reporter-mantisb.patch
+Patch1009: 1009-reporter-mantisbt-change-default-formating-file-for-.patch
+#Patch1010: 1010-spec-change-spec-file-to-work-with-last-commit.patch
+Patch1011: 1011-reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
+Patch1012: 1012-move-problem_report-to-plugins.patch
+#Patch1013: 1013-spec-change-related-to-moving-problem_report-to-plug.patch
+Patch1014: 1014-reporter-mantisbt-add-event-for-reporting-AVCs.patch
+#Patch1015: 1015-spec-add-files-related-to-reporting-AVCs-by-reporter.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -342,6 +359,25 @@ Uploads micro-report to abrt server
 
 %description plugin-bugzilla
 Plugin to report bugs into the bugzilla.
+
+%package plugin-mantisbt
+Summary: %{name}'s mantisbt plugin
+Group: System Environment/Libraries
+Requires: %{name} = %{version}-%{release}
+Requires: libreport-web = %{version}-%{release}
+
+%description plugin-mantisbt
+Plugin to report bugs into the mantisbt.
+
+%package centos
+Summary: %{name}'s CentOS Bug Tracker workflow
+Group: System Environment/Libraries
+Requires: %{name} = %{version}-%{release}
+Requires: libreport-web = %{version}-%{release}
+Requires: libreport-plugin-mantisbt = %{version}-%{release}
+
+%description centos
+Workflows to report issues into the CentOS Bug Tracker.
 
 %package plugin-rhtsupport
 Summary: %{name}'s RHTSupport plugin
@@ -583,6 +619,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/libreport/config_item_info.h
 %{_includedir}/libreport/workflow.h
 %{_includedir}/libreport/ureport.h
+%{_includedir}/libreport/reporters.h
 # Private api headers:
 %{_includedir}/libreport/internal_abrt_dbus.h
 %{_includedir}/libreport/internal_libreport.h
@@ -702,6 +739,40 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man5/bugzilla_format_kernel.conf.5.*
 %{_bindir}/reporter-bugzilla
 
+%files plugin-mantisbt
+%defattr(-,root,root,-)
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt.conf
+%{_datadir}/%{name}/conf.d/plugins/mantisbt.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format_analyzer_libreport.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup_analyzer_libreport.conf
+%{_bindir}/reporter-mantisbt
+%{_mandir}/man1/reporter-mantisbt.1.gz
+%{_mandir}/man5/mantisbt.conf.5.*
+%{_mandir}/man5/mantisbt_format.conf.5.*
+%{_mandir}/man5/mantisbt_formatdup.conf.5.*
+%{_mandir}/man5/mantisbt_format_analyzer_libreport.conf.5.*
+%{_mandir}/man5/mantisbt_formatdup_analyzer_libreport.conf.5.*
+
+%files centos
+%{_datadir}/%{name}/workflows/workflow_CentOSCCpp.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSKerneloops.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSPython.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSPython3.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSVmcore.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSXorg.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSLibreport.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSJava.xml
+%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_centos.conf
+%{_mandir}/man5/report_centos.conf.5.*
+%{_datadir}/%{name}/events/report_CentOSBugTracker.xml
+%config(noreplace) %{_sysconfdir}/libreport/events/report_CentOSBugTracker.conf
+%{_mandir}/man5/report_CentOSBugTracker.conf.5.*
+# report_CentOSBugTracker events are shipped by libreport package
+%config(noreplace) %{_sysconfdir}/libreport/events.d/centos_report_event.conf
+%{_mandir}/man5/centos_report_event.conf.5.gz
+
 %files plugin-rhtsupport
 %defattr(-,root,root,-)
 %config(noreplace) %{_sysconfdir}/libreport/plugins/rhtsupport.conf
@@ -795,6 +866,13 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Wed Jun 10 2015 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-23.el7.centos.0.1
+- add reporter mantisbt plugin
+- add problem format api
+- set url to public faf server
+- add event for reporting AVCs
+- Resolves bugs.centos#8422
+
 * Tue Jun 09 2015 CentOS Sources <bugs@centos.org> - 2.1.11-23.el7.centos
 - Roll in patch to remove RH support for libreport
 
