@@ -7,7 +7,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 23%{?dist}.0.1
+Release: 30%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -153,24 +153,33 @@ Patch136: 0136-dd-don-t-try-to-close-not-opened-dir-fd.patch
 Patch137: 0137-dd-close-deleted-directories-release-resources.patch
 # git format-patch 2.1.11-22.el7 -N --start-number 138 --topo-order
 Patch138: 0138-dd-add-missing-return-statement.patch
-Patch139: libreport-centos-branding-changes.patch
-
-Patch1000: 1000-lib-add-Problem-Format-API.patch
-Patch1001: 1001-bugzilla-port-to-Problem-Format-API.patch
-#Patch1002: 1002-spec-reflect-changes-due-to-Problem-Report-API.patch
-Patch1003: 1003-lib-created-a-new-lib-file-for-reporters.patch
-#Patch1004: 1004-spec-changed-spec-file-to-work-with-last-commit.patch
-Patch1005: 1005-ureport-set-url-to-public-faf-server.patch
-Patch1006: 1006-conf-changed-URL-for-sending-uReport.patch
-Patch1007: 1007-reporter-mantisbt-first-version-of-the-reporter-mant.patch
-#Patch1008: 1008-spec-changed-spec-file-to-work-with-reporter-mantisb.patch
-Patch1009: 1009-reporter-mantisbt-change-default-formating-file-for-.patch
-#Patch1010: 1010-spec-change-spec-file-to-work-with-last-commit.patch
-Patch1011: 1011-reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
-Patch1012: 1012-move-problem_report-to-plugins.patch
-#Patch1013: 1013-spec-change-related-to-moving-problem_report-to-plug.patch
-Patch1014: 1014-reporter-mantisbt-add-event-for-reporting-AVCs.patch
-#Patch1015: 1015-spec-add-files-related-to-reporting-AVCs-by-reporter.patch
+# git format-patch 2.1.11-23.el7 -N --start-number 139 --topo-order
+Patch139: 0139-ureport-add-functionality-to-use-consumer-certificat.patch
+Patch140: 0140-testsuite-fix-test-for-ureport.patch
+Patch141: 0141-report-python-fix-getVersion_fromOSRELEASE.patch
+Patch142: 0142-RHTSupport-include-reported_to-in-Support-cases.patch
+# git format-patch 2.1.11-24.el7 -N --start-number 143 --topo-order
+Patch143: 0143-problem_data-add-a-new-function-problem_item_get_siz.patch
+Patch144: 0144-problem_data-cache-problem_item-size.patch
+Patch145: 0145-lib-parse-list-delimited-by-any-character.patch
+Patch146: 0146-lib-get-possible-events-for-problem_data_t.patch
+# git format-patch 2.1.11-25.el7 -N --start-number 147 --topo-order
+Patch147: 0147-lib-fix-a-SEGV-in-list_possible_events.patch
+# git format-patch 2.1.11-26.el7 -N --start-number 148 --topo-order
+#Patch148: 0148-translations-move-from-transifex-to-zanata.patch
+#Patch149: 0149-use-rhel7-branch-for-translations.patch
+Patch150: 0150-Update-translations.patch
+# git format-patch 2.1.11-27.el7 -N --start-number 151 --topo-order
+Patch151: 0151-don-t-spit-unnecessary-debug-messages.patch
+Patch152: 0152-dd-don-t-warn-about-missing-type-if-the-locking-fail.patch
+# git format-patch 2.1.11-28.el7 -N --start-number 153 --topo-order
+#Patch153: 0153-spec-add-redhat-access-insights-to-Requires-of-l-p-r.patch
+Patch154: 0154-curl-add-posibility-to-use-own-Certificate-Authority.patch
+Patch155: 0155-ureport-use-Red-Hat-Certificate-Authority-to-make-rh.patch
+Patch156: 0156-ureport-improve-curl-s-error-messages.patch
+# git format-patch 2.1.11-29.el7 -N --start-number 157 --topo-order
+Patch157: 0157-testsuite-ureport-initialize-post_state.patch
+Patch158: 0158-testsuite-ureport-use-less-strange-testing-error-mes.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -360,30 +369,12 @@ Uploads micro-report to abrt server
 %description plugin-bugzilla
 Plugin to report bugs into the bugzilla.
 
-%package plugin-mantisbt
-Summary: %{name}'s mantisbt plugin
-Group: System Environment/Libraries
-Requires: %{name} = %{version}-%{release}
-Requires: libreport-web = %{version}-%{release}
-
-%description plugin-mantisbt
-Plugin to report bugs into the mantisbt.
-
-%package centos
-Summary: %{name}'s CentOS Bug Tracker workflow
-Group: System Environment/Libraries
-Requires: %{name} = %{version}-%{release}
-Requires: libreport-web = %{version}-%{release}
-Requires: libreport-plugin-mantisbt = %{version}-%{release}
-
-%description centos
-Workflows to report issues into the CentOS Bug Tracker.
-
 %package plugin-rhtsupport
 Summary: %{name}'s RHTSupport plugin
 Group: System Environment/Libraries
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-web = %{version}-%{release}
+Requires: redhat-access-insights
 
 %description plugin-rhtsupport
 Plugin to report bugs into RH support system.
@@ -619,7 +610,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/libreport/config_item_info.h
 %{_includedir}/libreport/workflow.h
 %{_includedir}/libreport/ureport.h
-%{_includedir}/libreport/reporters.h
 # Private api headers:
 %{_includedir}/libreport/internal_abrt_dbus.h
 %{_includedir}/libreport/internal_libreport.h
@@ -739,40 +729,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man5/bugzilla_format_kernel.conf.5.*
 %{_bindir}/reporter-bugzilla
 
-%files plugin-mantisbt
-%defattr(-,root,root,-)
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt.conf
-%{_datadir}/%{name}/conf.d/plugins/mantisbt.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format_analyzer_libreport.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup_analyzer_libreport.conf
-%{_bindir}/reporter-mantisbt
-%{_mandir}/man1/reporter-mantisbt.1.gz
-%{_mandir}/man5/mantisbt.conf.5.*
-%{_mandir}/man5/mantisbt_format.conf.5.*
-%{_mandir}/man5/mantisbt_formatdup.conf.5.*
-%{_mandir}/man5/mantisbt_format_analyzer_libreport.conf.5.*
-%{_mandir}/man5/mantisbt_formatdup_analyzer_libreport.conf.5.*
-
-%files centos
-%{_datadir}/%{name}/workflows/workflow_CentOSCCpp.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSKerneloops.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSPython.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSPython3.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSVmcore.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSXorg.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSLibreport.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSJava.xml
-%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_centos.conf
-%{_mandir}/man5/report_centos.conf.5.*
-%{_datadir}/%{name}/events/report_CentOSBugTracker.xml
-%config(noreplace) %{_sysconfdir}/libreport/events/report_CentOSBugTracker.conf
-%{_mandir}/man5/report_CentOSBugTracker.conf.5.*
-# report_CentOSBugTracker events are shipped by libreport package
-%config(noreplace) %{_sysconfdir}/libreport/events.d/centos_report_event.conf
-%{_mandir}/man5/centos_report_event.conf.5.gz
-
 %files plugin-rhtsupport
 %defattr(-,root,root,-)
 %config(noreplace) %{_sysconfdir}/libreport/plugins/rhtsupport.conf
@@ -866,25 +822,47 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
-* Wed Jun 10 2015 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-23.el7.centos.0.1
-- add reporter mantisbt plugin
-- add problem format api
-- set url to public faf server
-- add event for reporting AVCs
-- Resolves bugs.centos#8422
+* Thu Sep 17 2015 Richard Marko <rmarko@redhat.com> - 2.1.11-30
+- ureport test fix
+- Related: #1223805
 
-* Tue Jun 09 2015 CentOS Sources <bugs@centos.org> - 2.1.11-23.el7.centos
-- Roll in patch to remove RH support for libreport
+* Thu Sep 17 2015 Richard Marko <rmarko@redhat.com> - 2.1.11-29
+- authenticated micro-reporting fixes
+- spec: require redhat-access-insights
+- Related: #1223805
+
+* Fri Aug 14 2015 Richard Marko <rmarko@redhat.com> - 2.1.11-28
+- don't warn about missing 'type' if the locking fails
+- don't spit unnecessary debug messages
+- Related: #1243280, #1243280
+
+* Wed Jul 29 2015 Richard Marko <rmarko@redhat.com> - 2.1.11-27
+- Update translations
+- Related: #1169386
+
+* Thu Jul 9 2015 Richard Marko <rmarko@redhat.com> - 2.1.11-26
+- lib: fix a SEGV in list_possible_events()
+- Related: #1224984
+
+* Tue Jul 7 2015 Richard Marko <rmarko@redhat.com> - 2.1.11-25
+- add support for abrt-cli over DBus functionality
+- Related: #1224984
+
+* Thu Jul 2 2015 Richard Marko <rmarko@redhat.com> - 2.1.11-24
+- ureport: add functionality to use consumer certificate
+- report-python: fix getVersion_fromOSRELEASE
+- RHTSupport: include reported_to in Support cases
+- Resolves: #1223805, #1198551, #1197108
 
 * Sat May 23 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-23
 - do not open files outside a dump directory
-- Related: #1217484
+- Related: #1217483
 
 * Tue May 05 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-22
 - switch the default dump dir mode to 0750
 - harden against directory traversal, crafted symbolic links
 - avoid race-conditions in dump dir opening
-- Resolves: #1212096, #1217499, #1218610, #1217484
+- Resolves: #1212098, #1217483, #1217500
 
 * Wed Jan 14 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-21
 - ureport: fix command line arguments parsing
