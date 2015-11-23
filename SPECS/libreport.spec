@@ -182,6 +182,17 @@ Patch157: 0157-testsuite-ureport-initialize-post_state.patch
 Patch158: 0158-testsuite-ureport-use-less-strange-testing-error-mes.patch
 # git format-patch 2.1.11-30.el7 -N --start-number 159 --topo-order
 Patch159: 0159-wizard-fix-save-users-changes-after-reviewing-dump-d.patch
+Patch160: libreport-centos-branding-changes.patch
+Patch161: lib-add-Problem-Format-API.patch
+Patch162: bugzilla-port-to-Problem-Format-API.patch
+Patch163: lib-created-a-new-lib-file-for-reporters.patch
+Patch164: ureport-set-url-to-public-faf-server.patch
+Patch165: conf-changed-URL-for-sending-uReport.patch
+Patch166: reporter-mantisbt-first-version-of-the-reporter-mant.patch
+Patch167: reporter-mantisbt-change-default-formating-file-for-.patch
+Patch168: reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
+Patch169: move-problem_report-to-plugins.patch
+Patch170: reporter-mantisbt-add-event-for-reporting-AVCs.patch
 # git format-patch 2.1.11-31.el7 -N --start-number 160 --topo-order
 
 # git is need for '%%autosetup -S git' which automatically applies all the
@@ -371,6 +382,25 @@ Uploads micro-report to abrt server
 
 %description plugin-bugzilla
 Plugin to report bugs into the bugzilla.
+
+%package plugin-mantisbt
+Summary: %{name}'s mantisbt plugin
+Group: System Environment/Libraries
+Requires: %{name} = %{version}-%{release}
+Requires: libreport-web = %{version}-%{release}
+
+%description plugin-mantisbt
+Plugin to report bugs into the mantisbt.
+
+%package centos
+Summary: %{name}'s CentOS Bug Tracker workflow
+Group: System Environment/Libraries
+Requires: %{name} = %{version}-%{release}
+Requires: libreport-web = %{version}-%{release}
+Requires: libreport-plugin-mantisbt = %{version}-%{release}
+
+%description centos
+Workflows to report issues into the CentOS Bug Tracker.
 
 %package plugin-rhtsupport
 Summary: %{name}'s RHTSupport plugin
@@ -613,6 +643,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/libreport/config_item_info.h
 %{_includedir}/libreport/workflow.h
 %{_includedir}/libreport/ureport.h
+%{_includedir}/libreport/reporters.h
 # Private api headers:
 %{_includedir}/libreport/internal_abrt_dbus.h
 %{_includedir}/libreport/internal_libreport.h
@@ -732,6 +763,40 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man5/bugzilla_format_kernel.conf.5.*
 %{_bindir}/reporter-bugzilla
 
+%files plugin-mantisbt
+%defattr(-,root,root,-)
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt.conf
+%{_datadir}/%{name}/conf.d/plugins/mantisbt.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format_analyzer_libreport.conf
+%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup_analyzer_libreport.conf
+%{_bindir}/reporter-mantisbt
+%{_mandir}/man1/reporter-mantisbt.1.gz
+%{_mandir}/man5/mantisbt.conf.5.*
+%{_mandir}/man5/mantisbt_format.conf.5.*
+%{_mandir}/man5/mantisbt_formatdup.conf.5.*
+%{_mandir}/man5/mantisbt_format_analyzer_libreport.conf.5.*
+%{_mandir}/man5/mantisbt_formatdup_analyzer_libreport.conf.5.*
+
+%files centos
+%{_datadir}/%{name}/workflows/workflow_CentOSCCpp.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSKerneloops.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSPython.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSPython3.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSVmcore.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSXorg.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSLibreport.xml
+%{_datadir}/%{name}/workflows/workflow_CentOSJava.xml
+%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_centos.conf
+%{_mandir}/man5/report_centos.conf.5.*
+%{_datadir}/%{name}/events/report_CentOSBugTracker.xml
+%config(noreplace) %{_sysconfdir}/libreport/events/report_CentOSBugTracker.conf
+%{_mandir}/man5/report_CentOSBugTracker.conf.5.*
+# report_CentOSBugTracker events are shipped by libreport package
+%config(noreplace) %{_sysconfdir}/libreport/events.d/centos_report_event.conf
+%{_mandir}/man5/centos_report_event.conf.5.gz
+
 %files plugin-rhtsupport
 %defattr(-,root,root,-)
 %config(noreplace) %{_sysconfdir}/libreport/plugins/rhtsupport.conf
@@ -825,6 +890,11 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Mon Nov 23 2015 CentOS Sources <bugs@centos.org> - 2.1.11-31.el7.centos
+- Roll in patch to remove RH support for libreport
+- mantisbt plugin
+-  Resolves bugs.centos#8422
+
 * Thu Oct 29 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-31
 - save all files changed by the reporter in the reporting GUI
 - Fixes CVE-2015-5302
