@@ -7,7 +7,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 31%{?dist}
+Release: 32%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -182,17 +182,23 @@ Patch157: 0157-testsuite-ureport-initialize-post_state.patch
 Patch158: 0158-testsuite-ureport-use-less-strange-testing-error-mes.patch
 # git format-patch 2.1.11-30.el7 -N --start-number 159 --topo-order
 Patch159: 0159-wizard-fix-save-users-changes-after-reviewing-dump-d.patch
-Patch160: libreport-centos-branding-changes.patch
-Patch161: lib-add-Problem-Format-API.patch
-Patch162: bugzilla-port-to-Problem-Format-API.patch
-Patch163: lib-created-a-new-lib-file-for-reporters.patch
-Patch164: ureport-set-url-to-public-faf-server.patch
-Patch165: conf-changed-URL-for-sending-uReport.patch
-Patch166: reporter-mantisbt-first-version-of-the-reporter-mant.patch
-Patch167: reporter-mantisbt-change-default-formating-file-for-.patch
-Patch168: reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
-Patch169: move-problem_report-to-plugins.patch
-Patch170: reporter-mantisbt-add-event-for-reporting-AVCs.patch
+Patch1000: 1000-lib-add-Problem-Format-API.patch
+Patch1001: 1001-bugzilla-port-to-Problem-Format-API.patch
+#Patch1002: 1002-spec-reflect-changes-due-to-Problem-Report-API.patch
+Patch1003: 1003-lib-created-a-new-lib-file-for-reporters.patch
+#Patch1004: 1004-spec-changed-spec-file-to-work-with-last-commit.patch
+Patch1005: 1005-ureport-set-url-to-public-faf-server.patch
+Patch1006: 1006-conf-changed-URL-for-sending-uReport.patch
+Patch1007: 1007-reporter-mantisbt-first-version-of-the-reporter-mant.patch
+#Patch1008: 1008-spec-changed-spec-file-to-work-with-reporter-mantisb.patch
+Patch1009: 1009-reporter-mantisbt-change-default-formating-file-for-.patch
+#Patch1010: 1010-spec-change-spec-file-to-work-with-last-commit.patch
+Patch1011: 1011-reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
+Patch1012: 1012-move-problem_report-to-plugins.patch
+#Patch1013: 1013-spec-change-related-to-moving-problem_report-to-plug.patch
+Patch1014: 1014-reporter-mantisbt-add-event-for-reporting-AVCs.patch
+#Patch1015: 1015-spec-add-files-related-to-reporting-AVCs-by-reporter.patch
+Patch1016: 1016-event-disable-report_RHTSupport-event-and-change-URL.patch
 # git format-patch 2.1.11-31.el7 -N --start-number 160 --topo-order
 
 # git is need for '%%autosetup -S git' which automatically applies all the
@@ -407,7 +413,8 @@ Summary: %{name}'s RHTSupport plugin
 Group: System Environment/Libraries
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-web = %{version}-%{release}
-Requires: redhat-access-insights
+# This feature is only for RHEL so we do not need another dependency
+# Requires: redhat-access-insights
 
 %description plugin-rhtsupport
 Plugin to report bugs into RH support system.
@@ -890,6 +897,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Mon Nov 30 2015 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-32.el7.centos
+- add mantisbt plugin patches from https://github.com/abrt/libreport/tree/centos7
+- remove dependency on redhat-access-insights
+
 * Mon Nov 23 2015 CentOS Sources <bugs@centos.org> - 2.1.11-31.el7.centos
 - Roll in patch to remove RH support for libreport
 - mantisbt plugin
