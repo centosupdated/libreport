@@ -1,39 +1,40 @@
-From 26eae803a52322683daa377006b25a3d59f0acf6 Mon Sep 17 00:00:00 2001
-From: Jakub Filak <jfilak@redhat.com>
-Date: Thu, 4 Dec 2014 08:43:17 +0100
+From 7d128880f67f1e80f6fcc703054583fb1a69d7fd Mon Sep 17 00:00:00 2001
+From: Matej Habrnal <mhabrnal@redhat.com>
+Date: Tue, 29 Mar 2016 15:15:28 +0200
 Subject: [PATCH] lib: add Problem Format API
 
-Related to #303
+Related to #1261358
 
 Signed-off-by: Jakub Filak <jfilak@redhat.com>
+Signed-off-by: Matej Habrnal <mhabrnal@redhat.com>
 ---
  po/POTFILES.in               |    1 +
  src/include/Makefile.am      |    1 +
- src/include/problem_report.h |  225 ++++++++
+ src/include/problem_report.h |  334 ++++++++++++
  src/lib/Makefile.am          |    5 +-
  src/lib/problem_report.c     | 1209 ++++++++++++++++++++++++++++++++++++++++++
  tests/Makefile.am            |    3 +-
  tests/problem_report.at      |  690 ++++++++++++++++++++++++
  tests/testsuite.at           |    1 +
- 8 files changed, 2133 insertions(+), 2 deletions(-)
+ 8 files changed, 2242 insertions(+), 2 deletions(-)
  create mode 100644 src/include/problem_report.h
  create mode 100644 src/lib/problem_report.c
  create mode 100644 tests/problem_report.at
 
 diff --git a/po/POTFILES.in b/po/POTFILES.in
-index 00046e2..c597b11 100644
+index d843de1..4246e06 100644
 --- a/po/POTFILES.in
 +++ b/po/POTFILES.in
-@@ -23,6 +23,7 @@ src/lib/ureport.c
+@@ -25,6 +25,7 @@ src/lib/ureport.c
  src/lib/make_descr.c
  src/lib/parse_options.c
  src/lib/problem_data.c
 +src/lib/problem_report.c
+ src/lib/reported_to.c
  src/lib/run_event.c
  src/plugins/abrt_rh_support.c
- src/plugins/report_Bugzilla.xml.in
 diff --git a/src/include/Makefile.am b/src/include/Makefile.am
-index de44cda..47ba399 100644
+index 062bffb..87e5e60 100644
 --- a/src/include/Makefile.am
 +++ b/src/include/Makefile.am
 @@ -5,6 +5,7 @@ libreport_include_HEADERS = \
@@ -46,10 +47,10 @@ index de44cda..47ba399 100644
      libreport_curl.h \
 diff --git a/src/include/problem_report.h b/src/include/problem_report.h
 new file mode 100644
-index 0000000..30781e6
+index 0000000..f2d41d8
 --- /dev/null
 +++ b/src/include/problem_report.h
-@@ -0,0 +1,225 @@
+@@ -0,0 +1,334 @@
 +/*
 +    Copyright (C) 2014  ABRT team
 +    Copyright (C) 2014  RedHat Inc
@@ -67,6 +68,116 @@ index 0000000..30781e6
 +    You should have received a copy of the GNU General Public License along
 +    with this program; if not, write to the Free Software Foundation, Inc.,
 +    51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
++
++    @brief API for formating of problem data
++
++    These functions can be used to convert a problem data to its string
++    representation.
++
++    The output format can be parsed from a string:
++
++        problem_formatter_t *formatter = problem_formatter_new();
++        problem_formatter_load_string(formatter, MY_FORMAT_STRING);
++
++    or loaded from a file:
++
++        problem_formatter_t *formatter = problem_formatter_new();
++        problem_formatter_load_file(formatter, MY_FORMAT_FILE);
++
++    Once you have configured your formatter you can convert problem_data to
++    problem_report by calling:
++
++        problem_report_t *report;
++        if (problem_formatter_generate_report(formatter, data, &report) != 0)
++            errx(EXIT_FAILURE, "Problem data cannot be converted to problem report.");
++
++    Now you can print the report:
++
++        printf("Problem: %s\n", problem_report_get_summary());
++        printf("%s\n",          problem_report_get_description());
++
++        puts("Problem attachments:");
++        for (GList *a = problem_report_get_attachments(pr); a != NULL; a = g_list_next(a))
++            printf(" %s\n", a->data);
++
++    Format description:
++
++         ----
++         %summary:: summary format
++         %attach:: elemnt1[,element2]...
++         section:: element1[,element2]...
++         The literal text line to be added to report.
++         ----
++
++         Summary format is a line of text, where %element% is replaced by
++         text element's content, and [[...%element%...]] block is used only if
++         %element% exists. [[...]] blocks can nest.
++
++         Sections can be:
++         - %summary: bug summary format string.
++
++         - %attach: a list of elements to attach.
++
++         - text, double colon (::) and the list of comma-separated elements.
++           Text can be empty (":: elem1, elem2, elem3" works),
++           in this case "Text:" header line will be omitted.
++
++         - %description: this section is implicit and contains all text
++           sections unless another section was specified (%summary and %attach
++           are ignored when determining text section's placement)
++
++         - every text element belongs to the last specified section (%summary
++           and %attach sections are ignored). If no section was specified,
++           the text element belogns to %description.
++
++         - If none of elements exists, the section will not be created.
++
++         - Empty lines are NOT ignored.
++
++         Elements can be:
++         - problem directory element names, which get formatted as
++           <element_name>: <contents>
++           or
++           <element_name>:
++           :<contents>
++           :<contents>
++           :<contents>
++
++         - problem directory element names prefixed by "%bare_",
++           which is formatted as-is, without "<element_name>:" and colons
++
++         - %oneline, %multiline, %text wildcards, which select all corresponding
++           elements for output or attachment
++
++         - %binary wildcard, valid only for %attach section, instructs to attach
++           binary elements
++
++         - problem directory element names prefixed by "-",
++           which excludes given element from all wildcards
++
++         - Nonexistent elements are silently ignored.
++
++    You can add your own section:
++
++        problem_formatter_t *formatter = problem_formatter_new();
++        problem_formatter_add_section(formatter, "additional_info", PFFF_REQUIRED);
++
++    and then you can use the section in the formatting string:
++
++        problem_formatter_load_string(formatter,
++                "::comment\n"
++                "%additional_info:: maps");
++        problem_formatter_generate_report(formatter, data, &report);
++
++        printf("Problem: %s\n",         problem_report_get_summary());
++        printf("%s\n",                  problem_report_get_description());
++        printf("Additional info: %s\n", problem_report_get_section(report, "additiona_info"));
++
++    The lines above are equivalent to the following lines:
++
++        printf("Problem: %s\n",         problem_data_get_content_or_NULL(data, "reason"));
++        printf("%s\n",                  problem_data_get_content_or_NULL(data, "comment"));
++        printf("Additional info: %s\n", problem_data_get_content_or_NULL(data, "maps"));
 +*/
 +#ifndef LIBREPORT_PROBLEM_REPORT_H
 +#define LIBREPORT_PROBLEM_REPORT_H
@@ -248,7 +359,6 @@ index 0000000..30781e6
 + */
 +int problem_formatter_load_string(problem_formatter_t* self, const char *fmt);
 +
-+
 +/*
 + * Loads a problem format from a file.
 + *
@@ -276,7 +386,7 @@ index 0000000..30781e6
 +
 +#endif // LIBREPORT_PROBLEM_REPORT_H
 diff --git a/src/lib/Makefile.am b/src/lib/Makefile.am
-index 7d9722a..a0001ef 100644
+index b7e4781..c11a42d 100644
 --- a/src/lib/Makefile.am
 +++ b/src/lib/Makefile.am
 @@ -38,6 +38,7 @@ libreport_la_SOURCES = \
@@ -287,15 +397,15 @@ index 7d9722a..a0001ef 100644
      create_dump_dir.c \
      abrt_types.c \
      parse_release.c \
-@@ -76,6 +77,7 @@ libreport_la_CPPFLAGS = \
+@@ -78,6 +79,7 @@ libreport_la_CPPFLAGS = \
      $(GLIB_CFLAGS) \
      $(GOBJECT_CFLAGS) \
      $(AUGEAS_CFLAGS) \
 +    $(SATYR_CFLAGS) \
      -D_GNU_SOURCE
  libreport_la_LDFLAGS = \
-     -version-info 0:1:0
-@@ -84,7 +86,8 @@ libreport_la_LIBADD = \
+     -ltar \
+@@ -87,7 +89,8 @@ libreport_la_LIBADD = \
      $(GLIB_LIBS) \
      $(JOURNAL_LIBS) \
      $(GOBJECT_LIBS) \
@@ -307,7 +417,7 @@ index 7d9722a..a0001ef 100644
  dist_libreportconf_DATA = \
 diff --git a/src/lib/problem_report.c b/src/lib/problem_report.c
 new file mode 100644
-index 0000000..0afc1ca
+index 0000000..6598c15
 --- /dev/null
 +++ b/src/lib/problem_report.c
 @@ -0,0 +1,1209 @@
@@ -764,10 +874,10 @@ index 0000000..0afc1ca
 +        log_debug("'backtrace' exceeds the text file size, going to append its short version");
 +
 +        char *error_msg = NULL;
-+        const char *analyzer = problem_data_get_content_or_NULL(problem_data, FILENAME_ANALYZER);
-+        if (!analyzer)
++        const char *type = problem_data_get_content_or_NULL(problem_data, FILENAME_TYPE);
++        if (!type)
 +        {
-+            log_debug("Problem data does not contain '"FILENAME_ANALYZER"' file");
++            log_debug("Problem data does not contain '"FILENAME_TYPE"' file");
 +            return 0;
 +        }
 +
@@ -775,8 +885,8 @@ index 0000000..0afc1ca
 +         * available by now. sr_abrt_type_from_analyzer returns SR_REPORT_CORE
 +         * by default for CCpp crashes.
 +         */
-+        enum sr_report_type report_type = sr_abrt_type_from_analyzer(analyzer);
-+        if (strcmp(analyzer, "CCpp") == 0)
++        enum sr_report_type report_type = sr_abrt_type_from_analyzer(type);
++        if (strcmp(type, "CCpp") == 0)
 +        {
 +            log_debug("Successfully identified 'CCpp' abrt type");
 +            report_type = SR_REPORT_GDB;
@@ -1521,19 +1631,19 @@ index 0000000..0afc1ca
 +    return 0;
 +}
 diff --git a/tests/Makefile.am b/tests/Makefile.am
-index eaf1ac2..d1a2b8b 100644
+index 9bfc2b6..b45f2d9 100644
 --- a/tests/Makefile.am
 +++ b/tests/Makefile.am
-@@ -43,7 +43,8 @@ TESTSUITE_AT = \
-   xfuncs.at \
-   string_list.at \
-   ureport.at \
--  dump_dir.at
-+  dump_dir.at \
+@@ -47,7 +47,8 @@ TESTSUITE_AT = \
+   global_config.at \
+   iso_date.at \
+   uriparser.at \
+-  event_config.at
++  event_config.at \
 +  problem_report.at
  
- EXTRA_DIST += $(TESTSUITE_AT)
- TESTSUITE = $(srcdir)/testsuite
+ TESTSUITE_AT_IN = \
+   bugzilla_plugin.at
 diff --git a/tests/problem_report.at b/tests/problem_report.at
 new file mode 100644
 index 0000000..8bc469f
@@ -2231,14 +2341,17 @@ index 0000000..8bc469f
 +}
 +]])
 diff --git a/tests/testsuite.at b/tests/testsuite.at
-index 41107e7..f287b32 100644
+index 392c3db..ccb37d1 100644
 --- a/tests/testsuite.at
 +++ b/tests/testsuite.at
-@@ -18,3 +18,4 @@ m4_include([report_python.at])
+@@ -17,6 +17,7 @@ m4_include([xml_definition.at])
+ m4_include([report_python.at])
  m4_include([string_list.at])
  m4_include([ureport.at])
- m4_include([dump_dir.at])
 +m4_include([problem_report.at])
+ m4_include([dump_dir.at])
+ m4_include([global_config.at])
+ m4_include([iso_date.at])
 -- 
 1.8.3.1
 

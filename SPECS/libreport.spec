@@ -7,7 +7,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 32%{?dist}
+Release: 35%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -182,24 +182,61 @@ Patch157: 0157-testsuite-ureport-initialize-post_state.patch
 Patch158: 0158-testsuite-ureport-use-less-strange-testing-error-mes.patch
 # git format-patch 2.1.11-30.el7 -N --start-number 159 --topo-order
 Patch159: 0159-wizard-fix-save-users-changes-after-reviewing-dump-d.patch
-Patch1000: 1000-lib-add-Problem-Format-API.patch
-Patch1001: 1001-bugzilla-port-to-Problem-Format-API.patch
-#Patch1002: 1002-spec-reflect-changes-due-to-Problem-Report-API.patch
-Patch1003: 1003-lib-created-a-new-lib-file-for-reporters.patch
-#Patch1004: 1004-spec-changed-spec-file-to-work-with-last-commit.patch
-Patch1005: 1005-ureport-set-url-to-public-faf-server.patch
-Patch1006: 1006-conf-changed-URL-for-sending-uReport.patch
-Patch1007: 1007-reporter-mantisbt-first-version-of-the-reporter-mant.patch
-#Patch1008: 1008-spec-changed-spec-file-to-work-with-reporter-mantisb.patch
-Patch1009: 1009-reporter-mantisbt-change-default-formating-file-for-.patch
-#Patch1010: 1010-spec-change-spec-file-to-work-with-last-commit.patch
-Patch1011: 1011-reporter-mantisbt-adds-man-pages-for-reporter-mantis.patch
-Patch1012: 1012-move-problem_report-to-plugins.patch
-#Patch1013: 1013-spec-change-related-to-moving-problem_report-to-plug.patch
-Patch1014: 1014-reporter-mantisbt-add-event-for-reporting-AVCs.patch
-#Patch1015: 1015-spec-add-files-related-to-reporting-AVCs-by-reporter.patch
-Patch1016: 1016-event-disable-report_RHTSupport-event-and-change-URL.patch
 # git format-patch 2.1.11-31.el7 -N --start-number 160 --topo-order
+#Patch160: 0160-translations-update-zanata-configuration.patch
+#Patch161: 0161-spec-install-global_configuration-stuff.patch
+Patch162: 0162-lib-introduce-a-new-function-returning-base-user-con.patch
+Patch163: 0163-utils-make-arguments-of-a-list-func-const.patch
+Patch164: 0164-conf-files-be-able-to-make-directories-optional.patch
+Patch165: 0165-lib-introduce-global-configuration-option-for-exclud.patch
+Patch166: 0166-dd-add-a-function-for-compressing-dumpdirs.patch
+Patch167: 0167-uploader-use-shared-dd_create_archive-function.patch
+Patch168: 0168-testsuite-add-a-test-for-AlwaysExcludedElements.patch
+Patch169: 0169-lib-introduce-parser-of-ISO-date-strings.patch
+Patch170: 0170-reported_to-add-a-function-formatting-reported_to-li.patch
+Patch171: 0171-plugins-port-reporters-to-add_reported_to_entry.patch
+Patch172: 0172-lib-add-function-for-removing-userinfo-from-URIs.patch
+Patch173: 0173-uploader-save-remote-name-in-reported_to.patch
+Patch174: 0174-curl-return-URLs-without-userinfo.patch
+Patch175: 0175-ureport-enable-attaching-of-arbitrary-values.patch
+# git format-patch 2.1.11-32.el7 -N --start-number 176 --topo-order
+Patch176: 0176-curl-fix-typo-Ingoring-Ignoring.patch
+Patch177: 0177-testsuite-add-test-for-uid_in_group.patch
+Patch178: 0178-dd-make-function-uid_in_group-public.patch
+Patch179: 0179-curl-add-possibility-to-configure-SSH-keys.patch
+Patch180: 0180-uploader-allow-empty-username-and-password.patch
+Patch181: 0181-uploader-move-username-and-password-to-the-advanced-.patch
+#Patch182: 0182-spec-add-uploader-config-files-and-related-man-page.patch
+Patch183: 0183-uploader-add-possibility-to-set-SSH-keyfiles.patch
+Patch184: 0184-uploader-etc-libreport-plugins-upload.conf-as-defaul.patch
+Patch185: 0185-bugzilla-make-the-event-configurable.patch
+Patch186: 0186-report-gtk-offer-users-to-create-private-ticket.patch
+Patch187: 0187-event-config-add-support-for-restricted-access.patch
+Patch188: 0188-lib-move-CREATE_PRIVATE_TICKET-to-the-global-configu.patch
+Patch189: 0189-testsuite-add-simple-helper-macros.patch
+Patch190: 0190-bugzilla-don-t-report-private-problem-as-comment.patch
+#Patch191: 0191-spec-add-workflow-for-RHEL-anonymous-report-files.patch
+Patch192: 0192-Add-workflow-for-RHEL-anonymous-report.patch
+Patch193: 0193-report-gtk-Require-Reproducer-for-RHTSupport.patch
+Patch194: 0194-rhtsupport-Discourage-users-from-opening-one-shot-cr.patch
+Patch195: 0195-testsuite-problem_data-add-problem_data_reproducible.patch
+Patch196: 0196-rhtsupport-Discourage-users-from-reporting-in-non-Re.patch
+Patch197: 0197-augeas-trim-spaces-before-key-value.patch
+#Patch198: 0198-spec-add-Problem-Format-API.patch
+Patch199: 0199-lib-add-Problem-Format-API.patch
+Patch200: 0200-rhtsupport-use-problem-report-API-to-create-descript.patch
+Patch201: 0201-rhtsupport-add-pkg_vendor-reproducer-and-reproducibl.patch
+Patch202: 0202-rhtsupport-attach-all-dump-dir-s-element-to-a-new-ca.patch
+Patch203: 0203-lib-remove-unused-function-make_description_bz.patch
+Patch204: 0204-mailx-use-problem-report-api-to-define-an-emais-cont.patch
+Patch205: 0205-mailx-mail-formatting-add-comment-right-after-onelin.patch
+Patch206: 0206-mailx-introduce-debug-parameter-D.patch
+Patch207: 0207-mailx-stop-creating-dead.letter-on-mailx-failures.patch
+Patch208: 0208-lib-allow-report-SELinux-denial-from-sealert-under-c.patch
+Patch209: 0209-lib-problem-report-API-check-fseek-return-code.patch
+Patch210: 0210-RHTSupport-include-count-in-Support-cases.patch
+Patch211: 0211-configure-set-version-to-2.1.11.1.patch
+Patch212: 0212-Translation-updates.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -389,32 +426,12 @@ Uploads micro-report to abrt server
 %description plugin-bugzilla
 Plugin to report bugs into the bugzilla.
 
-%package plugin-mantisbt
-Summary: %{name}'s mantisbt plugin
-Group: System Environment/Libraries
-Requires: %{name} = %{version}-%{release}
-Requires: libreport-web = %{version}-%{release}
-
-%description plugin-mantisbt
-Plugin to report bugs into the mantisbt.
-
-%package centos
-Summary: %{name}'s CentOS Bug Tracker workflow
-Group: System Environment/Libraries
-Requires: %{name} = %{version}-%{release}
-Requires: libreport-web = %{version}-%{release}
-Requires: libreport-plugin-mantisbt = %{version}-%{release}
-
-%description centos
-Workflows to report issues into the CentOS Bug Tracker.
-
 %package plugin-rhtsupport
 Summary: %{name}'s RHTSupport plugin
 Group: System Environment/Libraries
 Requires: %{name} = %{version}-%{release}
 Requires: libreport-web = %{version}-%{release}
-# This feature is only for RHEL so we do not need another dependency
-# Requires: redhat-access-insights
+Requires: redhat-access-insights
 
 %description plugin-rhtsupport
 Plugin to report bugs into RH support system.
@@ -561,6 +578,7 @@ rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELvmcore.xml
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELxorg.xml
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELLibreport.xml
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELJava.xml
+rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_uReport.xml
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_AnacondaRHEL.xml
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_AnacondaRHELBugzilla.xml
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELBugzillaCCpp.xml
@@ -571,8 +589,10 @@ rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELBugzillaXorg.
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELBugzillaLibreport.xml
 rm -f $RPM_BUILD_ROOT/%{_datadir}/libreport/workflows/workflow_RHELBugzillaJava.xml
 rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/libreport/workflows.d/report_rhel.conf
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/libreport/workflows.d/report_uReport.conf
 rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/libreport/workflows.d/report_rhel_bugzilla.conf
 rm -f $RPM_BUILD_ROOT%{_mandir}/man5/report_rhel.conf.5
+rm -f $RPM_BUILD_ROOT%{_mandir}/man5/report_uReport.conf.5
 rm -f $RPM_BUILD_ROOT%{_mandir}/man5/report_rhel_bugzilla.conf.5
 %endif
 
@@ -644,13 +664,14 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/libreport/dump_dir.h
 %{_includedir}/libreport/event_config.h
 %{_includedir}/libreport/problem_data.h
+%{_includedir}/libreport/problem_report.h
 %{_includedir}/libreport/report.h
 %{_includedir}/libreport/run_event.h
 %{_includedir}/libreport/file_obj.h
 %{_includedir}/libreport/config_item_info.h
 %{_includedir}/libreport/workflow.h
 %{_includedir}/libreport/ureport.h
-%{_includedir}/libreport/reporters.h
+%{_includedir}/libreport/global_configuration.h
 # Private api headers:
 %{_includedir}/libreport/internal_abrt_dbus.h
 %{_includedir}/libreport/internal_libreport.h
@@ -770,40 +791,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_mandir}/man5/bugzilla_format_kernel.conf.5.*
 %{_bindir}/reporter-bugzilla
 
-%files plugin-mantisbt
-%defattr(-,root,root,-)
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt.conf
-%{_datadir}/%{name}/conf.d/plugins/mantisbt.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_format_analyzer_libreport.conf
-%config(noreplace) %{_sysconfdir}/libreport/plugins/mantisbt_formatdup_analyzer_libreport.conf
-%{_bindir}/reporter-mantisbt
-%{_mandir}/man1/reporter-mantisbt.1.gz
-%{_mandir}/man5/mantisbt.conf.5.*
-%{_mandir}/man5/mantisbt_format.conf.5.*
-%{_mandir}/man5/mantisbt_formatdup.conf.5.*
-%{_mandir}/man5/mantisbt_format_analyzer_libreport.conf.5.*
-%{_mandir}/man5/mantisbt_formatdup_analyzer_libreport.conf.5.*
-
-%files centos
-%{_datadir}/%{name}/workflows/workflow_CentOSCCpp.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSKerneloops.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSPython.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSPython3.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSVmcore.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSXorg.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSLibreport.xml
-%{_datadir}/%{name}/workflows/workflow_CentOSJava.xml
-%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_centos.conf
-%{_mandir}/man5/report_centos.conf.5.*
-%{_datadir}/%{name}/events/report_CentOSBugTracker.xml
-%config(noreplace) %{_sysconfdir}/libreport/events/report_CentOSBugTracker.conf
-%{_mandir}/man5/report_CentOSBugTracker.conf.5.*
-# report_CentOSBugTracker events are shipped by libreport package
-%config(noreplace) %{_sysconfdir}/libreport/events.d/centos_report_event.conf
-%{_mandir}/man5/centos_report_event.conf.5.gz
-
 %files plugin-rhtsupport
 %defattr(-,root,root,-)
 %config(noreplace) %{_sysconfdir}/libreport/plugins/rhtsupport.conf
@@ -832,6 +819,11 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/%{name}/events/report_Uploader.xml
 %{_datadir}/%{name}/workflows/workflow_Upload.xml
 %{_datadir}/%{name}/workflows/workflow_UploadCCpp.xml
+%config(noreplace) %{_sysconfdir}/libreport/events/report_Uploader.conf
+%{_mandir}/man5/report_Uploader.conf.5.*
+%config(noreplace) %{_sysconfdir}/libreport/plugins/upload.conf
+%{_datadir}/%{name}/conf.d/plugins/upload.conf
+%{_mandir}/man5/upload.conf.5.*
 
 %if 0%{?fedora}
 %files fedora
@@ -857,8 +849,11 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/%{name}/workflows/workflow_RHELxorg.xml
 %{_datadir}/%{name}/workflows/workflow_RHELLibreport.xml
 %{_datadir}/%{name}/workflows/workflow_RHELJava.xml
+%{_datadir}/%{name}/workflows/workflow_uReport.xml
 %config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_rhel.conf
+%config(noreplace) %{_sysconfdir}/libreport/workflows.d/report_uReport.conf
 %{_mandir}/man5/report_rhel.conf.5.*
+%{_mandir}/man5/report_uReport.conf.5.*
 
 %files rhel-bugzilla
 %defattr(-,root,root,-)
@@ -897,14 +892,49 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
-* Mon Nov 30 2015 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-32.el7.centos
-- add mantisbt plugin patches from https://github.com/abrt/libreport/tree/centos7
-- remove dependency on redhat-access-insights
+* Thu Sep  1 2016 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-35
+- Translation updates
+- Related: #1304240
 
-* Mon Nov 23 2015 CentOS Sources <bugs@centos.org> - 2.1.11-31.el7.centos
-- Roll in patch to remove RH support for libreport
-- mantisbt plugin
--  Resolves bugs.centos#8422
+* Fri Apr 15 2016 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-34
+- include count in Support cases
+- Related: #1258482
+
+* Wed Apr 13 2016 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-33
+- lib: allow report SELinux denial from sealert under common user
+- mailx: stop creating dead.letter on mailx failures
+- mailx: introduce debug parameter -D
+- mailx: mail formatting: add comment right after %oneline
+- mailx: use problem report api to define an emais' content
+- lib: remove unused function make_description_bz
+- rhtsupport: attach all dump dir's element to a new case
+- rhtsupport: add pkg_vendor, reproducer and reproducible to description
+- rhtsupport: use problem report API to create description
+- lib: add Problem Format API
+- augeas: trim spaces before key value
+- rhtsupport: Discourage users from reporting in non Red Hat stuff
+- rhtsupport: Discourage users from opening one-shot crashes
+- report-gtk: Require Reproducer for RHTSupport
+- Add workflow for RHEL anonymous report
+- bugzilla: don't report private problem as comment
+- lib: move CREATE_PRIVATE_TICKET to the global configuration
+- event config: add support for 'restricted access'
+- report-gtk: offer users to create private ticket
+- bugzilla: make the event configurable
+- uploader: /etc/libreport/plugins/upload.conf as default conf file
+- dd: make function uid_in_group() public
+- uploader: add possibility to set SSH keyfiles
+- uploader: move username and password to the advanced options
+- uploader: allow empty username and password
+- curl: add possibility to configure SSH keys
+- Resolves #1289513, #1277849, #1289513, #1279453, #1258482, #1236613, #1261358, #1281312, #1309317, #1264921
+
+* Wed Feb 17 2016 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-32
+- Save remote name in reported_to
+- Add a function for compressing dumpdirs
+- Introduce global configuration + option for excluded elements
+- attach the URL of the uploaded problem to the relevant report
+- Resolves: #1300780
 
 * Thu Oct 29 2015 Jakub Filak <jfilak@redhat.com> - 2.1.11-31
 - save all files changed by the reporter in the reporting GUI
