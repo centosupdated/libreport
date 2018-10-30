@@ -7,7 +7,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 40%{?dist}
+Release: 42%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -254,7 +254,8 @@ Patch225: 0225-workflows-add-workflow-for-adding-data-to-existing-c.patch
 # git format-patch 2.1.11-39.el7 -N --start-number 226 --topo-order
 Patch226: 0226-reporter-rhtsupport-remove-dependency-of-redhat-acce.patch
 # git format-patch 2.1.11-40.el7 -N --start-number 227 --topo-order
-
+Patch227: 0227-potfiles-fix-issue-in-POTFILES.in.patch
+Patch228: 0228-Translation-updates.patch
 
 
 # git is need for '%%autosetup -S git' which automatically applies all the
@@ -928,6 +929,14 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Wed Aug 08 2018 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-42
+- Translation updates
+- Related: #1549672
+
+* Mon Aug 06 2018 Matej Habrnal <mhabrnal@redhat.com> - 2.1.11-41
+- potfiles: fix issue in POTFILES.in
+- Related: #1449646
+
 * Tue Jan 23 2018 Martin Kutlak <mkutlak@redhat.com> - 2.1.11-40
 - Remove dependency on redhat-access-insights
 - Related: #1524481
