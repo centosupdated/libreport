@@ -52,6 +52,10 @@ Patch0015: 0015-coverity-Check-return-value-of-fstat-call-def31.patch
 Patch0016: 0016-coverity-Remove-reverse-inull-def30.patch
 Patch0017: 0017-coverity-Remove-deadcode-def47.patch
 
+Patch9990: 0000-lib-Seek-beginning-of-mountinfo-file.patch
+Patch9991: 0001-testsuite-Correct-string-format.patch
+Patch9992: 0002-lib-Explicitly-do-not-use-DST.patch
+
 BuildRequires: %{dbus_devel}
 BuildRequires: gtk3-devel
 BuildRequires: curl-devel
@@ -833,6 +837,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
+* Tue May 14 2019 Johnny Hughes <johnny@centos.org> 2.9.5-6.0.1
+- Fix issue in TaskID 3009 on koji.mbox.centos.org 
+
 * Tue May 07 2019 CentOS Sources <bugs@centos.org> - 2.9.5-6.el8.centos
 - Apply debranding changes
 
