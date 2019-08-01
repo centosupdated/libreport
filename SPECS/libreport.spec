@@ -833,9 +833,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
-* Thu Aug 01 2019 CentOS Sources <bugs@centos.org> - 2.9.5-6.el8.centos
-- Apply debranding changes
-
 * Wed Aug 29 2018 Matej Habrnal <mhabrnal@redhat.com> 2.9.5-6
 - replace all Fedora URLs by corresponding values for RHEL
 - fix coverity issues
