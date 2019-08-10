@@ -37,7 +37,7 @@ Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.ta
 Patch0001: 0001-ureport-use-python3-to-get-consumerCertDir.patch
 Patch0002: 0002-Remove-option-to-screencast-problems.patch
 Patch0003: 0003-offer-reporting-to-Bugzilla-only-for-pre-GA-Anaconda.patch
-Patch0004: 0004-replace-all-Fedora-URLs-by-corresponding-values-for-.patch
+#Patch0004: 0004-replace-all-Fedora-URLs-by-corresponding-values-for-.patch
 Patch0005: 0005-coverity-fix-def6.patch
 Patch0006: 0006-coverity-fix-def7.patch
 Patch0007: 0007-coverity-fix-def9.patch
@@ -837,6 +837,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
+* Sat Aug 10 2019 Fabian Arrotin <arrfab@centos.org> 2.9.5-6.0.1
+- Keep sending uReports to retrace.fedoraproject.org (mkutlak)
+
 * Tue May 14 2019 Johnny Hughes <johnny@centos.org> 2.9.5-6.0.1
 - Fix issue in TaskID 3009 on koji.mbox.centos.org 
 
