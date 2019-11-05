@@ -847,6 +847,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
+* Tue Nov 05 2019 CentOS Sources <bugs@centos.org> - 2.9.5-9.el8.centos
+- Apply debranding changes
+
 * Fri Jul 29 2019 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-9
 - lib: fix a SEGV in list_possible_events()
 - Resolves: rhbz#1733515
