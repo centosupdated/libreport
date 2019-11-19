@@ -37,7 +37,7 @@ Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.ta
 Patch0001: 0001-ureport-use-python3-to-get-consumerCertDir.patch
 Patch0002: 0002-Remove-option-to-screencast-problems.patch
 Patch0003: 0003-offer-reporting-to-Bugzilla-only-for-pre-GA-Anaconda.patch
-Patch0004: 0004-replace-all-Fedora-URLs-by-corresponding-values-for-.patch
+#Patch0004: 0004-replace-all-Fedora-URLs-by-corresponding-values-for-.patch
 Patch0005: 0005-coverity-fix-def6.patch
 Patch0006: 0006-coverity-fix-def7.patch
 Patch0007: 0007-coverity-fix-def9.patch
@@ -61,6 +61,9 @@ Patch0023: 0023-tests-Disable-strcpm-ing-a-freed-pointer.patch
 Patch0024: 0024-lib-fix-a-SEGV-in-list_possible_events.patch
 #git format-patch -N --start-number=25
 
+Patch9990: 0000-lib-Seek-beginning-of-mountinfo-file.patch
+Patch9991: 0001-testsuite-Correct-string-format.patch
+Patch9992: 0002-lib-Explicitly-do-not-use-DST.patch
 
 # autogen.sh is need to regenerate all the Makefile files
 Patch9000: 9000-Add-autogen.sh.patch
