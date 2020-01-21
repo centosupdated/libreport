@@ -29,7 +29,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.9.5
-Release: 6%{?dist}
+Release: 9%{?dist}
 License: GPLv2+
 URL: https://abrt.readthedocs.org/
 Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -51,6 +51,19 @@ Patch0014: 0014-coverity-Remove-check-for-null-pointer-with-no-effec.patch
 Patch0015: 0015-coverity-Check-return-value-of-fstat-call-def31.patch
 Patch0016: 0016-coverity-Remove-reverse-inull-def30.patch
 Patch0017: 0017-coverity-Remove-deadcode-def47.patch
+#Patch0018: 0018-Make-this-build-without-usr-bin-python.patch
+Patch0019: 0019-bugzilla-change-the-default-bugzilla-group.patch
+Patch0020: 0020-lib-dump_dir-Clean-up-on-failure-in-dd_delete.patch
+Patch0021: 0021-cli-Unpack-command-line-argument-parsing-logic.patch
+Patch0022: 0022-plugins-rhbz-Don-t-call-strlen-on-attachment-data.patch
+Patch0023: 0023-tests-Disable-strcpm-ing-a-freed-pointer.patch
+#git format-patch -N --start-number=24
+Patch0024: 0024-lib-fix-a-SEGV-in-list_possible_events.patch
+#git format-patch -N --start-number=25
+
+
+# autogen.sh is need to regenerate all the Makefile files
+Patch9000: 9000-Add-autogen.sh.patch
 
 BuildRequires: %{dbus_devel}
 BuildRequires: gtk3-devel
@@ -379,6 +392,7 @@ data over ftp/scp...
 %autosetup -S git
 
 %build
+./autogen.sh
 autoconf
 
 CFLAGS="%{optflags} -Werror" %configure \
@@ -833,8 +847,18 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
-* Thu Aug 01 2019 CentOS Sources <bugs@centos.org> - 2.9.5-6.el8.centos
-- Apply debranding changes
+* Fri Jul 29 2019 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-9
+- lib: fix a SEGV in list_possible_events()
+- Resolves: rhbz#1733515
+
+* Wed Jul 24 2019 Ernestas Kulik <ekulik@redhat.com> - 2.9.5-8
+- Uncomment some patches for Coverity issues
+
+* Tue Jul 16 2019 Michal Fabik <mfabik@redhat.com> 2.9.5-7
+- bugzilla: change the default bugzilla group
+- tests: Disable strcpm'ing a freed pointer
+- Add autogen.sh
+- Resolves #1660449
 
 * Wed Aug 29 2018 Matej Habrnal <mhabrnal@redhat.com> 2.9.5-6
 - replace all Fedora URLs by corresponding values for RHEL
