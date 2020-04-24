@@ -29,7 +29,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.9.5
-Release: 10%{?dist}
+Release: 11%{?dist}
 License: GPLv2+
 URL: https://abrt.readthedocs.org/
 Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -63,7 +63,9 @@ Patch0024: 0024-lib-fix-a-SEGV-in-list_possible_events.patch
 Patch0025: 0025-report-client-Find-debuginfos-in-own-method.patch
 Patch0026: 0026-reportclient-Find-and-download-required-debuginfo-pa.patch
 Patch0027: 0027-reportclient-Search-for-required-packages-recursivel.patch
-#git format-patch -N --start-number=28 c0d0e59d
+# git format-patch --no-numbered --start-number=28 --topo-order 2.9.5-10.el8
+Patch0028: 0028-dirsize-Skip-dirs-in-which-sosreport-is-being-genera.patch
+# git format-patch --no-numbered --start-number=28 --topo-order 2.9.5-11.el8
 
 # autogen.sh is need to regenerate all the Makefile files
 Patch9000: 9000-Add-autogen.sh.patch
@@ -850,13 +852,16 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
+* Thu Apr 16 2020 Ernestas Kulik <ekulik@redhat.com> - 2.9.5-11
+- Add patch for #1822092
+
 * Tue Jan 21 2020 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-10
 - reportclient: Search for required packages recursively
 - reportclient: Find and download required debuginfo packages
 - report-client: Find debuginfos in own method
 - Resolves: rhbz#1783897
 
-* Fri Jul 29 2019 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-9
+* Mon Jul 29 2019 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-9
 - lib: fix a SEGV in list_possible_events()
 - Resolves: rhbz#1733515
 
