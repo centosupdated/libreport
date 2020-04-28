@@ -29,7 +29,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.9.5
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv2+
 URL: https://abrt.readthedocs.org/
 Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -37,7 +37,7 @@ Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.ta
 Patch0001: 0001-ureport-use-python3-to-get-consumerCertDir.patch
 Patch0002: 0002-Remove-option-to-screencast-problems.patch
 Patch0003: 0003-offer-reporting-to-Bugzilla-only-for-pre-GA-Anaconda.patch
-#Patch0004: 0004-replace-all-Fedora-URLs-by-corresponding-values-for-.patch
+Patch0004: 0004-replace-all-Fedora-URLs-by-corresponding-values-for-.patch
 Patch0005: 0005-coverity-fix-def6.patch
 Patch0006: 0006-coverity-fix-def7.patch
 Patch0007: 0007-coverity-fix-def9.patch
@@ -60,10 +60,10 @@ Patch0023: 0023-tests-Disable-strcpm-ing-a-freed-pointer.patch
 #git format-patch -N --start-number=24
 Patch0024: 0024-lib-fix-a-SEGV-in-list_possible_events.patch
 #git format-patch -N --start-number=25
-
-Patch9990: 0000-lib-Seek-beginning-of-mountinfo-file.patch
-Patch9991: 0001-testsuite-Correct-string-format.patch
-Patch9992: 0002-lib-Explicitly-do-not-use-DST.patch
+Patch0025: 0025-report-client-Find-debuginfos-in-own-method.patch
+Patch0026: 0026-reportclient-Find-and-download-required-debuginfo-pa.patch
+Patch0027: 0027-reportclient-Search-for-required-packages-recursivel.patch
+#git format-patch -N --start-number=28 c0d0e59d
 
 # autogen.sh is need to regenerate all the Makefile files
 Patch9000: 9000-Add-autogen.sh.patch
@@ -850,8 +850,11 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
-* Tue Nov 05 2019 CentOS Sources <bugs@centos.org> - 2.9.5-9.el8.centos
-- Apply debranding changes
+* Tue Jan 21 2020 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-10
+- reportclient: Search for required packages recursively
+- reportclient: Find and download required debuginfo packages
+- report-client: Find debuginfos in own method
+- Resolves: rhbz#1783897
 
 * Fri Jul 29 2019 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-9
 - lib: fix a SEGV in list_possible_events()
