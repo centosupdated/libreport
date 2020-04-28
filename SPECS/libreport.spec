@@ -850,6 +850,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
+* Tue Apr 28 2020 CentOS Sources <bugs@centos.org> - 2.9.5-10.el8.centos
+- Apply debranding changes
+
 * Tue Jan 21 2020 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-10
 - reportclient: Search for required packages recursively
 - reportclient: Find and download required debuginfo packages
