@@ -7,7 +7,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.1.11
-Release: 49%{?dist}
+Release: 53%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 URL: https://fedorahosted.org/abrt/
@@ -306,6 +306,10 @@ Patch271: 0271-lib-dump_dir-Restore-log-level.patch
 # git format-patch 2.1.11-48.el7 -N --start-number=272 --topo-order
 Patch272: 0272-dirsize-Skip-dirs-in-which-sosreport-is-being-genera.patch
 # git format-patch 2.1.11-49.el7 -N --start-number=272 --topo-order
+Patch273: 0273-lib-problem_data-Add-a-null-guard-for-g_strsplit-cal.patch
+# git format-patch 2.1.11-50.el7 -N --start-number=274 --topo-order
+Patch274: 0274-Update-translations.patch
+# git format-patch 2.1.11-52.el7 -N --start-number=275 --topo-order
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -979,6 +983,18 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Mon Nov 11 2019 Ernestas Kulik <ekulik@redhat.com> - 2.1.11-53
+- Rebuild due to translations not being merged
+
+* Mon Nov 11 2019 Ernestas Kulik <ekulik@redhat.com> - 2.1.11-52
+- Add patch with updated translations
+
+* Tue Oct 29 2019 Ernestas Kulik <ekulik@redhat.com> - 2.1.11-51
+- Bump release number
+
+* Tue Oct 29 2019 Ernestas Kulik <ekulik@redhat.com> - 2.1.11-50
+- Add patch for rhbz#1762266
+
 * Tue Aug 20 2019 Ernestas Kulik <ekulik@redhat.com> - 2.1.11-49
 - Add patch for rhbz#1671232
 
