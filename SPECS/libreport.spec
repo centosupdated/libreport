@@ -29,7 +29,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.9.5
-Release: 10%{?dist}
+Release: 15%{?dist}
 License: GPLv2+
 URL: https://abrt.readthedocs.org/
 Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -37,6 +37,7 @@ Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.ta
 Patch0001: 0001-ureport-use-python3-to-get-consumerCertDir.patch
 Patch0002: 0002-Remove-option-to-screencast-problems.patch
 Patch0003: 0003-offer-reporting-to-Bugzilla-only-for-pre-GA-Anaconda.patch
+Patch0004: 0004-replace-all-Fedora-URLs-by-corresponding-values-for-.patch
 Patch0005: 0005-coverity-fix-def6.patch
 Patch0006: 0006-coverity-fix-def7.patch
 Patch0007: 0007-coverity-fix-def9.patch
@@ -62,14 +63,19 @@ Patch0024: 0024-lib-fix-a-SEGV-in-list_possible_events.patch
 Patch0025: 0025-report-client-Find-debuginfos-in-own-method.patch
 Patch0026: 0026-reportclient-Find-and-download-required-debuginfo-pa.patch
 Patch0027: 0027-reportclient-Search-for-required-packages-recursivel.patch
-#git format-patch -N --start-number=28 c0d0e59d
+# git format-patch --no-numbered --start-number=28 --topo-order 2.9.5-10.el8
+Patch0028: 0028-dirsize-Skip-dirs-in-which-sosreport-is-being-genera.patch
+# git format-patch --no-numbered --start-number=29 --topo-order 2.9.5-11.el8
+Patch0029: 0029-setgid-instead-of-setuid-the-abrt-action-install-deb.patch
+# git format-patch --no-numbered --start-number=30 --topo-order 2.9.5-12.el8
+Patch0030: 0030-ureport-Drop-Strata-integration.patch
+# git format-patch --no-numbered --start-number=31 --topo-order 2.9.5-13.el8
+Patch0031: 0031-plugins-reporter-rhtsupport-Fix-command-line-parsing.patch
+# git format-patch --no-numbered --start-number=32 --topo-order 2.9.5-14.el8
+Patch0032: 0032-Drop-remaining-references-to-removed-command-line-op.patch
 
 # autogen.sh is need to regenerate all the Makefile files
 Patch9000: 9000-Add-autogen.sh.patch
-
-Patch9990: 9990-lib-Seek-beginning-of-mountinfo-file.patch
-Patch9991: 9991-testsuite-Correct-string-format.patch
-Patch9992: 9992-lib-Explicitly-do-not-use-DST.patch
 
 BuildRequires: %{dbus_devel}
 BuildRequires: gtk3-devel
@@ -411,9 +417,6 @@ CFLAGS="%{optflags} -Werror" %configure \
 %if %{without bugzilla}
         --without-bugzilla \
 %endif
-%if 0%{?rhel}
-        --enable-import-rhtsupport-cert \
-%endif
         --enable-doxygen-docs \
         --disable-silent-rules
 
@@ -746,9 +749,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/%{name}/events/report_RHTSupport.xml
 %{_datadir}/%{name}/events/report_RHTSupport_AddData.xml
 %{_datadir}/dbus-1/interfaces/com.redhat.problems.configuration.rhtsupport.xml
-%if 0%{?rhel}
-%attr(600,root,root)%{_sysconfdir}/%{name}/cert-api.access.redhat.com.pem
-%endif
 %config(noreplace) %{_sysconfdir}/libreport/events.d/rhtsupport_event.conf
 %{_mandir}/man1/reporter-rhtsupport.1.gz
 %{_mandir}/man5/rhtsupport.conf.5.*
@@ -853,8 +853,21 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
-* Tue Apr 28 2020 CentOS Sources <bugs@centos.org> - 2.9.5-10.el8.centos
-- Apply debranding changes
+* Tue Aug 18 2020 - Ernestas Kulik <ekulik@redhat.com> - 2.9.5-15
+- Add patch for rhbz#1867064
+
+* Fri Jul 24 2020 - Ernestas Kulik <ekulik@redhat.com> - 2.9.5-14
+- Add patch for #1860285
+
+* Mon Jun 29 2020 - Ernestas Kulik <ekulik@redhat.com> - 2.9.5-13
+- Add patch for #1848903
+
+* Wed Jun 24 2020 Michal Židek <mzidek@redhat.com> - 2.9.5-12
+- Resolves: rhbz#1835388 - abrt-addon-ccpp causes failures during openscap scans on CCE-27119-7
+- This is just libreport side (abrt also needs to be patched)
+
+* Thu Apr 16 2020 Ernestas Kulik <ekulik@redhat.com> - 2.9.5-11
+- Add patch for #1822092
 
 * Tue Jan 21 2020 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-10
 - reportclient: Search for required packages recursively
@@ -862,7 +875,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 - report-client: Find debuginfos in own method
 - Resolves: rhbz#1783897
 
-* Fri Jul 29 2019 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-9
+* Mon Jul 29 2019 Martin Kutlak <mkutlak@redhat.com> - 2.9.5-9
 - lib: fix a SEGV in list_possible_events()
 - Resolves: rhbz#1733515
 
