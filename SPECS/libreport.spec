@@ -29,7 +29,7 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.9.5
-Release: 11%{?dist}
+Release: 15%{?dist}
 License: GPLv2+
 URL: https://abrt.readthedocs.org/
 Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -65,7 +65,14 @@ Patch0026: 0026-reportclient-Find-and-download-required-debuginfo-pa.patch
 Patch0027: 0027-reportclient-Search-for-required-packages-recursivel.patch
 # git format-patch --no-numbered --start-number=28 --topo-order 2.9.5-10.el8
 Patch0028: 0028-dirsize-Skip-dirs-in-which-sosreport-is-being-genera.patch
-# git format-patch --no-numbered --start-number=28 --topo-order 2.9.5-11.el8
+# git format-patch --no-numbered --start-number=29 --topo-order 2.9.5-11.el8
+Patch0029: 0029-setgid-instead-of-setuid-the-abrt-action-install-deb.patch
+# git format-patch --no-numbered --start-number=30 --topo-order 2.9.5-12.el8
+Patch0030: 0030-ureport-Drop-Strata-integration.patch
+# git format-patch --no-numbered --start-number=31 --topo-order 2.9.5-13.el8
+Patch0031: 0031-plugins-reporter-rhtsupport-Fix-command-line-parsing.patch
+# git format-patch --no-numbered --start-number=32 --topo-order 2.9.5-14.el8
+Patch0032: 0032-Drop-remaining-references-to-removed-command-line-op.patch
 
 # autogen.sh is need to regenerate all the Makefile files
 Patch9000: 9000-Add-autogen.sh.patch
@@ -410,9 +417,6 @@ CFLAGS="%{optflags} -Werror" %configure \
 %if %{without bugzilla}
         --without-bugzilla \
 %endif
-%if 0%{?rhel}
-        --enable-import-rhtsupport-cert \
-%endif
         --enable-doxygen-docs \
         --disable-silent-rules
 
@@ -745,9 +749,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/%{name}/events/report_RHTSupport.xml
 %{_datadir}/%{name}/events/report_RHTSupport_AddData.xml
 %{_datadir}/dbus-1/interfaces/com.redhat.problems.configuration.rhtsupport.xml
-%if 0%{?rhel}
-%attr(600,root,root)%{_sysconfdir}/%{name}/cert-api.access.redhat.com.pem
-%endif
 %config(noreplace) %{_sysconfdir}/libreport/events.d/rhtsupport_event.conf
 %{_mandir}/man1/reporter-rhtsupport.1.gz
 %{_mandir}/man5/rhtsupport.conf.5.*
@@ -852,8 +853,18 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
-* Tue Jul 28 2020 CentOS Sources <bugs@centos.org> - 2.9.5-11.el8.centos
-- Apply debranding changes
+* Tue Aug 18 2020 - Ernestas Kulik <ekulik@redhat.com> - 2.9.5-15
+- Add patch for rhbz#1867064
+
+* Fri Jul 24 2020 - Ernestas Kulik <ekulik@redhat.com> - 2.9.5-14
+- Add patch for #1860285
+
+* Mon Jun 29 2020 - Ernestas Kulik <ekulik@redhat.com> - 2.9.5-13
+- Add patch for #1848903
+
+* Wed Jun 24 2020 Michal Židek <mzidek@redhat.com> - 2.9.5-12
+- Resolves: rhbz#1835388 - abrt-addon-ccpp causes failures during openscap scans on CCE-27119-7
+- This is just libreport side (abrt also needs to be patched)
 
 * Thu Apr 16 2020 Ernestas Kulik <ekulik@redhat.com> - 2.9.5-11
 - Add patch for #1822092
