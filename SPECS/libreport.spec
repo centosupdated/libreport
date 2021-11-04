@@ -655,9 +655,6 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
-* Thu Nov 04 2021 CentOS Sources <bugs@centos.org> - 2.15.2-5.el9.centos
-- Apply debranding changes
-
 * Tue Sep 07 2021 Michal Srb <michal@redhat.com> - 2.15.2-5
 - [reporter-bugzilla] Retry XML-RPC calls
 - Related: rhbz#1998210
