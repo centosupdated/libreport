@@ -652,6 +652,9 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
+* Tue Dec 07 2021 CentOS Sources <bugs@centos.org> - 2.15.2-2.el9.centos
+- Apply debranding changes
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.15.2-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
