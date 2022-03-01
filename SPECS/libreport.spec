@@ -15,10 +15,13 @@
 Summary: Generic library for reporting various problems
 Name: libreport
 Version: 2.15.2
-Release: 2%{?dist}
+Release: 6%{?dist}
 License: GPLv2+
 URL: https://abrt.readthedocs.org/
 Source: https://github.com/abrt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
+Patch1: 0001-Change-the-default-Bugzilla-group.patch
+Patch2: 0002-rhbz-Be-a-little-bit-more-defensive-when-working-wit.patch
+Patch3: 0003-rhbz-Retry-XML-RPC-calls-when-uploading-attachments.patch
 BuildRequires: %{dbus_devel}
 BuildRequires: gtk3-devel
 BuildRequires: curl-devel
@@ -277,7 +280,7 @@ data over ftp/scp...
 %endif
 
 %prep
-%autosetup
+%autosetup -p 1
 
 %build
 ./autogen.sh
@@ -652,8 +655,21 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %endif
 
 %changelog
-* Tue Dec 07 2021 CentOS Sources <bugs@centos.org> - 2.15.2-2.el9.centos
-- Apply debranding changes
+* Mon Jan 17 2022 Michal Srb <michal@redhat.com> - 2.15.2-6
+- [reporter-bugzilla] Retry XML-RPC calls
+- Resolves: rhbz#2037399
+
+* Mon Jan 17 2022 Michal Srb <michal@redhat.com> - 2.15.2-5
+- [reporter-bugzilla] Fix subcomponent handling
+- Resolves: rhbz#2037399
+
+* Mon Jan 17 2022 Michal Srb <michal@redhat.com> - 2.15.2-4
+- Change the default Bugzilla group
+- Resolves: rhbz#2037399
+
+* Thu Dec 09 2021 Michal Fabik <mfabik@redhat.com> - 2.15.2-3
+- Rebuild against json-c-0.14-11
+  Related: rhbz#2023322
 
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.15.2-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
